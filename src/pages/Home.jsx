@@ -327,7 +327,7 @@ function Partners() {
           <p>We work with insurance providers and mutual fund partners to support your financial needs.</p>
         </div>
         {partnerGroups.map((group) => (
-          <div className={`partner-group reveal reveal-from-bottom${group.partners.length === 1 ? " partner-group-single" : ""}`} key={group.title}>
+          <div className={`partner-group reveal reveal-from-bottom${group.partners.length === 1 ? " partner-group-single" : group.partners.length === 2 ? " partner-group-two" : ""}`} key={group.title}>
             <h3>{group.title}</h3>
             <div className="partner-grid">
               {group.partners.map(({ name, logo }, index) => (
