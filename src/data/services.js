@@ -1,0 +1,15 @@
+export const services = [
+  { title: "Car Insurance", icon: "car", description: "Guidance for protecting private cars and understanding available policy options." },
+  { title: "Bike Insurance", icon: "bike", description: "Assistance with two-wheeler insurance for everyday rides and peace of mind." },
+  { title: "Commercial Vehicle Insurance", icon: "truck", description: "Insurance guidance for goods vehicles, taxis, buses, and commercial fleets." },
+  { title: "Health Insurance", icon: "heartPulse", description: "Explore health cover options for individuals and families." },
+  { title: "Life Insurance", icon: "umbrella", description: "Understand life insurance choices for long-term family protection." },
+  { title: "Mutual Fund Guidance", icon: "briefcase", description: "Get assistance with mutual fund enquiries and information about available investment options." },
+  { title: "Personal Accident Insurance", icon: "shieldPlus", description: "Personal accident cover guidance for added financial protection." },
+  { title: "Home Insurance", icon: "home", description: "Explore coverage options for the structure and belongings of your home." },
+  { title: "Shop Insurance", icon: "store", description: "Insurance assistance for retail shops and small commercial premises." },
+  { title: "Business Insurance", icon: "briefcase", description: "Guidance for protection options suited to business operations." },
+  { title: "Pet Insurance", icon: "pawPrint", description: "Explore available insurance options to help care for your pet." },
+  { title: "Cattle Insurance", icon: "milk", description: "Learn about livestock insurance options for cattle owners." },
+  { title: "RTO Consultant", icon: "fileCheck", description: "General assistance with vehicle documentation and RTO-related processes." },
+];
