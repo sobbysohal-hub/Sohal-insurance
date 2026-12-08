@@ -14,7 +14,6 @@ export const siteConfig = {
   ownerBio: "",
   experience: {
     vehicleInsurance: "15+ Years",
-    lifeHealthInsurance: "5+ Years",
   },
   googleMaps: {
     url: "https://www.google.com/maps/place/Sohal+Insurance/@31.9738933,75.7434832,17z/data=!3m1!4b1!4m6!3m5!1s0x391b750b80941bd5:0x99811b8cf0a525d3!8m2!3d31.9738933!4d75.7460581!16s%2Fg%2F11_0qslx_q",

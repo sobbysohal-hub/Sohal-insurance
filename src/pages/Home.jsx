@@ -126,7 +126,8 @@ function Navbar() {
       <div className="topbar">
         <div className="container topbar-inner">
           <span><ShieldCheck size={15} /> {siteConfig.businessName}</span>
-          <span><MapPin size={15} /> Hajipur, Talwara, mukerian, Dasuya &amp; Pan India</span>
+          <span className="topbar-location-desktop"><MapPin size={15} /> Hajipur, Talwara, mukerian, Dasuya &amp; Pan India</span>
+          <span className="topbar-location-mobile"><MapPin size={15} /> Hajipur, Punjab</span>
           <a href={`tel:${siteConfig.phoneLink}`}><Phone size={15} /> {siteConfig.phone}</a>
         </div>
       </div>
@@ -163,7 +164,7 @@ function Hero() {
           <div className="eyebrow"><Sparkles size={15} /> Insurance guidance for every need</div>
           <h1><span className="hero-heading-line">Protect What Matters</span><span className="hero-heading-line hero-heading-highlight">Most. Secure Your Future.</span></h1>
           <p className="hero-description">Your trusted insurance consultant for vehicle, health, life, and business insurance. Get professional guidance and assistance for your insurance needs.</p>
-          <div className="experience-badge"><Award size={22} /><div><strong><CountUp value="15+ Years" duration={2200} /></strong><span>of Vehicle Insurance Experience</span></div></div>
+          <div className="experience-badge"><Award size={22} /><div><strong><CountUp value="15+ Years" duration={2200} /></strong><span>of Trusted Insurance Advisor</span></div></div>
           <div className="hero-actions">
             <a className="btn btn-gold" href="#providers">Explore Our Partners <ArrowRight size={18} /></a>
             <WhatsAppLink className="btn btn-glass-whatsapp" message="Hello Sohal Insurance, I would like to discuss my insurance needs."><MessageCircle size={18} /> WhatsApp Us</WhatsAppLink>
@@ -193,7 +194,6 @@ function Hero() {
 function TrustStats() {
   const stats = [
     [siteConfig.experience.vehicleInsurance, "Vehicle Insurance Experience", Award],
-    [siteConfig.experience.lifeHealthInsurance, "Life & Health Insurance Experience", HeartPulse],
     ["Multiple Categories", "Insurance Assistance", ShieldCheck],
     ["Local Expertise", "Mukerian, Hajipur, Talwara, Dasuya & nearby areas", MapPin],
   ];
@@ -224,7 +224,11 @@ function About() {
           <h2 className="about-title">Insurance Guidance You Can Trust</h2>
           <p className="about-description">At Sohal Insurance, an IRDAI-licensed insurance consultancy, we help individuals, families, and businesses explore insurance solutions for their protection needs. From vehicle insurance to health and life insurance, our focus is on providing clear guidance and assistance throughout the process.</p>
           <div className="feature-list about-feature-list">
-            {["IRDAI-licensed insurance consultant", "Personalised guidance", "Multiple insurance categories", "Clear communication", "Vehicle documentation assistance", "Customer-focused support"].map((item) => (
+            <div className="about-credentials">
+              <div><span><Check size={15} /></span>IRDAI-licensed insurance consultant</div>
+              <div><span><Check size={15} /></span>AMFI-registered mutual fund distributor</div>
+            </div>
+            {["Personalised guidance", "Multiple insurance categories", "Clear communication", "Vehicle documentation assistance", "Customer-focused support"].map((item) => (
               <div key={item}><span><Check size={15} /></span>{item}</div>
             ))}
           </div>
@@ -318,12 +322,12 @@ function Partners() {
     <section className="section partners-section" id="providers">
       <div className="container">
         <div className="section-heading reveal reveal-from-bottom">
-          <div className="eyebrow navy">Insurance Categories</div>
-          <h2>Our Insurance Partners</h2>
-          <p>We work with these insurance providers and platforms across general, health, and life insurance.</p>
+          <div className="eyebrow navy">Insurance &amp; Investments</div>
+          <h2>Our Insurance &amp; Investment Partners</h2>
+          <p>We work with insurance providers and mutual fund partners to support your financial needs.</p>
         </div>
         {partnerGroups.map((group) => (
-          <div className="partner-group reveal reveal-from-bottom" key={group.title}>
+          <div className={`partner-group reveal reveal-from-bottom${group.partners.length === 1 ? " partner-group-single" : ""}`} key={group.title}>
             <h3>{group.title}</h3>
             <div className="partner-grid">
               {group.partners.map(({ name, logo }, index) => (
@@ -829,7 +833,7 @@ function Footer() {
           </div>
         </div>
         <div className="reveal reveal-from-bottom"><h3>Quick Links</h3><a href="#home">Home</a><a href="#about">About</a><a href="#providers">Providers</a><a href="#contact">Contact</a><a href="#privacy">Privacy Notice</a></div>
-        <div className="reveal reveal-from-bottom"><h3>Insurance Services</h3><a href="#contact">Vehicle Insurance</a><a href="#contact">Health Insurance</a><a href="#contact">Life Insurance</a><a href="#contact">Business Insurance</a><a href="#contact">RTO Consultant</a></div>
+        <div className="reveal reveal-from-bottom"><h3>Insurance Services</h3><a href="#contact">Vehicle Insurance</a><a href="#contact">Health Insurance</a><a href="#contact">Life Insurance</a><a href="#contact">Mutual Fund</a><a href="#contact">Business Insurance</a><a href="#contact">RTO Consultant</a></div>
         <div className="reveal reveal-from-bottom"><h3>Contact</h3><p>{siteConfig.address}</p><a href={`tel:${siteConfig.phoneLink}`}>Mobile: {siteConfig.phone}</a><WhatsAppLink message="Hello Sohal Insurance, I would like insurance assistance.">WhatsApp: +91 {siteConfig.phone}</WhatsAppLink></div>
       </div>
       <div className="container footer-bottom"><span>© {currentYear} {siteConfig.businessName}. All rights reserved.</span></div>

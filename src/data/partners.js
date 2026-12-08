@@ -24,4 +24,10 @@ export const partnerGroups = [
       { name: "Tata AIA", logo: "/images/partners/tata-aia.svg" },
     ],
   },
+  {
+    title: "Mutual Funds",
+    partners: [
+      { name: "NJ Wealth Partners", logo: "/images/partners/nj-wealth.jpg" },
+    ],
+  },
 ];
