@@ -169,7 +169,7 @@ function Hero() {
         <div className="hero-copy">
           <div className="eyebrow"><Sparkles size={15} /> Insurance guidance for every need</div>
           <h1><span className="hero-heading-line">Insurance Enquiries</span><span className="hero-heading-line hero-heading-highlight">Clear Local Guidance.</span></h1>
-          <p className="hero-description">Sohal Insurance provides consultancy and facilitation for vehicle, health, life, property and business enquiries. Insurers determine available products, eligibility and policy terms.</p>
+          <p className="hero-description">Sohal Insurance is an insurance consultancy in Hajipur, Punjab, for vehicle, health, life, property and business enquiries. Insurers determine available products, eligibility and policy terms.</p>
           <div className="experience-badge"><CarFront size={22} /><div><strong><CountUp value={siteConfig.experience.vehicleInsurance} duration={2200} /></strong><span>of vehicle insurance experience</span></div></div>
           <div className="hero-actions">
             <a className="btn btn-gold" href="#providers">Explore Our Partners <ArrowRight size={18} /></a>
@@ -183,7 +183,7 @@ function Hero() {
               <img
                 className="hero-brand-logo"
                 src="/images/Sohal-Insurance-Hero-Logo.webp"
-                alt="Sohal Insurance - The Insurance Hub badge"
+                alt="Sohal Insurance, an insurance consultancy in Hajipur, Punjab"
                 loading="eager"
                 fetchPriority="high"
                 width={800}

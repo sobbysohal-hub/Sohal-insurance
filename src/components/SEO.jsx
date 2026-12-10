@@ -14,12 +14,22 @@ function getStructuredData(page) {
     })),
     ...(siteConfig.panIndia.enabled ? [india] : []),
   ];
+  const listedServices = servicePages.filter((service) => service.status !== "pending-verification");
   const business = {
     "@type": "InsuranceAgency",
     "@id": `${siteConfig.website}/#business`,
     name: siteConfig.businessName,
+    alternateName: siteConfig.businessName,
+    description: `${siteConfig.businessName} provides insurance consultancy and facilitation from Hajipur, Punjab. Insurers determine product availability, eligibility, premiums, policy terms and claims.`,
     url: siteConfig.website,
     telephone: siteConfig.phoneLink,
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: siteConfig.phoneLink,
+      email: siteConfig.email,
+      contactType: "customer support",
+    },
+    knowsAbout: listedServices.map((service) => service.title),
     image: `${siteConfig.website}/images/Sohal-Insurance-Hero-Logo.webp`,
     logo: `${siteConfig.website}/images/Sohal-Insurance-Hero-Logo.webp`,
     address: {
@@ -30,7 +40,7 @@ function getStructuredData(page) {
       postalCode: "144221",
       addressCountry: "IN",
     },
-    founder: { "@type": "Person", name: siteConfig.ownerName },
+    founder: { "@type": "Person", name: siteConfig.ownerName, jobTitle: "Insurance Consultant" },
     geo: {
       "@type": "GeoCoordinates",
       latitude: siteConfig.googleMaps.latitude,
@@ -49,7 +59,7 @@ function getStructuredData(page) {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Insurance and consultation enquiry categories",
-      itemListElement: servicePages.filter((service) => service.status !== "pending-verification").map((service) => ({
+      itemListElement: listedServices.map((service) => ({
         "@type": "OfferCatalog",
         name: service.title,
         url: `${siteConfig.website}${service.path}`,
@@ -57,7 +67,7 @@ function getStructuredData(page) {
     },
   };
   const pageData = {
-    "@type": "WebPage",
+    "@type": page.path === "/contact" ? "ContactPage" : page.path === "/about" ? "AboutPage" : "WebPage",
     "@id": `${page.canonical}#webpage`,
     url: page.canonical,
     name: page.metaTitle || page.title,

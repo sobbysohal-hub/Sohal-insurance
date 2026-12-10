@@ -353,18 +353,30 @@ function makeMetaTitle(page) {
   if (page.path === "/pan-india-insurance-support") return "Pan India Insurance Support | Sohal Insurance";
   if (page.path === "/") return page.title;
   const localizedTitle = `${page.title} in Hajipur, Punjab | ${siteConfig.businessName}`;
+  if (localizedTitle.length > 60 && servicePages.some((service) => service.path === page.path)) {
+    return `${page.title} Hajipur | ${siteConfig.businessName}`;
+  }
   if (localizedTitle.length >= 30 && localizedTitle.length <= 60) return localizedTitle;
   return `${page.title} | ${siteConfig.businessName}`;
 }
 
 function makeMetaDescription(page) {
+  if (page.metaDescription) return page.metaDescription;
   const detail = metaDescriptionDetails[page.path];
   if (!detail) throw new Error(`Missing meta description detail for ${page.path}`);
   return `${siteConfig.businessName} in Hajipur, Punjab: ${detail}. Call or WhatsApp us to discuss your enquiry.`;
 }
 
 export const sitePages = [
-  { path: "/", title: "Sohal Insurance | Insurance Guidance in Hajipur, Punjab", description: "Sohal Insurance provides vehicle, health, life, home and business insurance guidance in Hajipur, Mukerian, Talwara and Dasuya, Punjab. Call +91 9814505034.", intro: "", sections: [] },
+  {
+    path: "/",
+    title: "Sohal Insurance | Insurance Guidance in Hajipur, Punjab",
+    metaTitle: "Sohal Insurance | Insurance Consultant in Hajipur, Punjab",
+    metaDescription: "Sohal Insurance is an insurance consultant in Hajipur, Punjab. We assist enquiries from Mukerian, Talwara and Dasuya. Call +91 9814505034 to discuss options.",
+    description: "Sohal Insurance provides vehicle, health, life, home and business insurance guidance in Hajipur, Mukerian, Talwara and Dasuya, Punjab. Call +91 9814505034.",
+    intro: "",
+    sections: [],
+  },
   ...corePages,
   ...servicePages,
 ].map((page) => {
@@ -373,7 +385,7 @@ export const sitePages = [
     ...page,
     ...(serviceContent[page.path] || {}),
     metaTitle: page.metaTitle || makeMetaTitle(page),
-    metaDescription: makeMetaDescription(page),
+    metaDescription: page.metaDescription || makeMetaDescription(page),
     canonical: `${siteConfig.website}${page.path === "/" ? "/" : page.path}`,
     image: `${siteConfig.website}${siteConfig.ogImage}`,
     lastReviewed: isServicePage ? import.meta.env.SOHAL_BUILD_DATE : undefined,
