@@ -337,7 +337,7 @@ const metaDescriptionDetails = {
   "/about": "owner, Hajipur address, service categories and local enquiry assistance",
   "/contact": "phone, WhatsApp and directions for the Hajipur office",
   "/services": "available enquiry categories and links to detailed service pages",
-  "/areas-we-serve": "local contact options and insurance enquiries in four Punjab towns",
+  "/areas-we-serve": "insurance enquiries in Hajipur, Mukerian, Talwara and Dasuya",
   "/pan-india-insurance-support": "phone enquiries, safe document sharing and insurer process limits",
   "/partners": "provider brands shown on the site and how to verify current options",
   "/faq": "answers about contacts, documents, policy terms and service availability",
@@ -349,7 +349,7 @@ const metaDescriptionDetails = {
 
 function makeMetaTitle(page) {
   if (page.path === "/404") return "Page Not Found | Sohal Insurance";
-  if (page.path === "/areas-we-serve") return "Insurance Support in Hajipur | Sohal Insurance";
+  if (page.path === "/areas-we-serve") return "Insurance Help in Hajipur & Nearby Punjab | Sohal Insurance";
   if (page.path === "/pan-india-insurance-support") return "Pan India Insurance Support | Sohal Insurance";
   if (page.path === "/") return page.title;
   const localizedTitle = `${page.title} in Hajipur, Punjab | ${siteConfig.businessName}`;

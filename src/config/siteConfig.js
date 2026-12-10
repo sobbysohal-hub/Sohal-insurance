@@ -7,7 +7,7 @@ export const siteConfig = {
   phoneLink: "+919814505034",
   whatsapp: "919814505034",
   email: "sobbysohal@gmail.com",
-  website: "https://sohal-insurance.vercel.app",
+  website: "https://www.sohalinsurance.in",
   schemaUrl: "https://schema.org",
   whatsappBaseUrl: "https://wa.me",
   areasServed: ["Hajipur", "Mukerian", "Talwara", "Dasuya"],

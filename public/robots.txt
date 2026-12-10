@@ -31,5 +31,5 @@ Disallow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://sohal-insurance.vercel.app/sitemap.xml
+Sitemap: https://www.sohalinsurance.in/sitemap.xml
 
