@@ -11,10 +11,6 @@
 .reveal.revealed.reveal-from-top,
 .reveal.revealed.reveal-from-bottom,
 .reveal.revealed.reveal-from-scale { transform: translate(0) scale(1); }
-.split-grid > .about-image.reveal { transform: translate(-32px, 18px) scale(.96); transition: opacity .8s ease, transform .8s cubic-bezier(.22, 1, .36, 1); }
-.split-grid > .about-image.reveal.revealed { transform: translate(0) scale(1); }
-.split-grid > .section-copy.reveal { transform: translate(32px, 18px); transition-delay: .12s; }
-.split-grid > .section-copy.reveal.revealed { transform: translate(0); }
 .split-grid > .about-image.about-image-reveal.reveal { transform: translateX(-42px) scale(.94); transition: opacity .85s ease, transform .85s cubic-bezier(.22, 1, .36, 1); }
 .split-grid > .about-image.about-image-reveal.reveal.revealed { transform: translateX(0) scale(1); }
 .about-image-reveal .image-caption { opacity: 0; transform: translate(16px, 20px); transition: opacity .55s ease .55s, transform .55s cubic-bezier(.22, 1, .36, 1) .55s; }
@@ -44,13 +40,6 @@
 .section-copy.about-copy-reveal.reveal .about-credentials > div { opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; }
 .section-copy.about-copy-reveal.revealed .about-credentials > div { opacity: 1; transform: translateY(0); }
 .section-copy.about-copy-reveal.revealed .about-credentials > div:nth-child(2) { transition-delay: .08s; }
-.section-copy.reveal .feature-list > div { opacity: 0; transform: translateY(12px); transition: opacity .4s ease, transform .4s ease; }
-.section-copy.revealed .feature-list > div { opacity: 1; transform: translateY(0); }
-.section-copy.revealed .feature-list > div:nth-child(2) { transition-delay: .06s; }
-.section-copy.revealed .feature-list > div:nth-child(3) { transition-delay: .12s; }
-.section-copy.revealed .feature-list > div:nth-child(4) { transition-delay: .18s; }
-.section-copy.revealed .feature-list > div:nth-child(5) { transition-delay: .24s; }
-.section-copy.revealed .feature-list > div:nth-child(6) { transition-delay: .3s; }
 .stats-grid .stat-item.reveal { transform: translateY(20px) scale(.96); }
 .stats-grid .stat-item.reveal.revealed { transform: translate(0) scale(1); }
 .owner-grid.reveal .owner-photo { opacity: 0; transform: translateX(-22px); transition: opacity .65s ease .1s, transform .65s ease .1s; }
@@ -67,8 +56,12 @@
   opacity: 1;
   transform: translateX(0) scale(1);
 }
+.partner-group.reveal .partner-logo {
+  opacity: 0;
+  transform: translateY(22px) scale(.82);
+}
 .partner-group.revealed .partner-logo {
-  animation: partnerLogoPop .75s cubic-bezier(.34, 1.56, .64, 1) calc(.65s + var(--d, 0ms)) backwards;
+  animation: partnerLogoReveal .8s cubic-bezier(.34, 1.56, .64, 1) calc(.45s + var(--group-d, 0ms) + var(--d, 0ms)) both;
 }
 .services-section .section-heading.reveal {
   opacity: 0;
@@ -112,10 +105,17 @@
 .contact-details.revealed .contact-detail:nth-of-type(4) { transition-delay: .28s; }
 .contact-details.revealed .contact-detail:nth-of-type(5) { transition-delay: .34s; }
 .contact-details.revealed .contact-actions { transition-delay: .4s; }
-.contact-section .contact-detail > svg { animation: contactIconRipple 3.4s ease-out infinite; animation-play-state: paused; }
-.contact-section.is-in-view .contact-detail > svg { animation-play-state: running; }
 .process-grid.reveal,
 .process-grid.revealed { opacity: 1; transform: none; transition: none; }
+.process-section .section-heading.reveal .eyebrow,
+.process-section .section-heading.reveal h2 {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .55s cubic-bezier(.22, 1, .36, 1), transform .55s cubic-bezier(.22, 1, .36, 1);
+}
+.process-section .section-heading.reveal h2 { transition-delay: .08s; }
+.process-section .section-heading.revealed .eyebrow,
+.process-section .section-heading.revealed h2 { opacity: 1; transform: translateY(0); }
 .process-grid.reveal::before { transform: scaleX(0); transform-origin: left; transition: transform .9s ease .18s; }
 .process-grid.revealed::before { transform: scaleX(1); }
 .process-grid .process-step { opacity: 0; transform: translateY(12px) scale(.94); transition: opacity .65s ease, transform .65s ease; }
@@ -124,17 +124,24 @@
 .process-grid .process-step:nth-child(4) { transition-delay: .24s; }
 .process-grid.revealed .process-step { opacity: 1; transform: none; }
 .process-grid.revealed .process-step .step-number { animation: processCirclePop .9s cubic-bezier(.34, 1.56, .64, 1) var(--d, 0ms) backwards; }
-.process-grid .process-step .step-number::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
-.process-grid.revealed .process-step .step-number::after { animation: processStepRipple 2.8s ease-out calc(var(--d, 0ms) + 1.4s) infinite; animation-play-state: paused; }
-.process-section.is-in-view .process-step .step-number::after { animation-play-state: running; }
+.process-grid .process-step .step-number::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  animation: processRipple 2.8s ease-out calc(var(--d, 0ms) + 1.4s) infinite;
+  animation-play-state: paused;
+}
+.process-section.is-in-view .step-number::after { animation-play-state: running; }
 .process-grid.revealed .process-step h3,
 .process-grid.revealed .process-step p { animation: processTextRise .7s cubic-bezier(.22, 1, .36, 1) calc(var(--d, 0ms) + 300ms) backwards; }
 .stats-grid .stat-item:nth-child(even) { transition-delay: .08s; }
 .stats-grid .stat-item:nth-child(3n) { transition-delay: .16s; }
+.faq-item.reveal { transition-delay: var(--reveal-delay, 0ms); }
 .gallery-card.revealed:hover,
-.testimonial-card.revealed:hover,
-.map-card.revealed:hover { transform: translateY(-4px); }
-.process-grid.revealed .process-step:hover .step-number { transform: translateY(-4px) scale(1.05); }
+.testimonial-card.revealed:hover { transform: translateY(-4px); }
+.process-grid.revealed .process-step:hover .step-number-hover { transform: translateY(-4px) scale(1.05); }
 .gallery-grid .gallery-card:nth-child(2),
 .testimonial-grid .testimonial-card:nth-child(2) { transition-delay: .08s; }
 .gallery-grid .gallery-card:nth-child(3),
@@ -146,7 +153,7 @@
 .hero-copy h1 .hero-heading-line { opacity: 0; animation: heroTextFromLeft .8s ease both; }
 .hero-copy h1 .hero-heading-line:first-child { animation-delay: .08s; }
 .hero-copy h1 .hero-heading-line:last-child { animation-delay: .24s; }
-.hero-copy h1 .hero-heading-line.hero-heading-highlight { animation: heroTextFromLeft .8s ease .24s both, heroHeadingShimmer 7s linear infinite; }
+.hero-copy h1 .hero-heading-line.hero-heading-highlight { animation: heroTextFromLeft .8s ease .24s both; }
 .hero-description { animation-delay: .16s; }
 .experience-badge { animation-delay: .24s; }
 .hero-actions { animation-delay: .32s; }
@@ -161,8 +168,6 @@
 .why-us-section .why-heading.revealed::after { transform: scaleX(1); }
 .why-us-section .why-card { opacity: 0; transition: none; }
 .why-us-section .why-card.revealed { opacity: 1; animation: whyCardFlip .9s cubic-bezier(.22, 1, .36, 1) var(--d, 0ms) backwards; }
-.why-us-section .why-card.revealed .why-icon { animation: whyIconRipple 3s ease-out calc(var(--d, 0ms) + 1.2s) infinite; animation-play-state: paused; }
-.why-us-section.is-in-view .why-card.revealed .why-icon { animation-play-state: running; }
 .hero-logo-reveal {
   position: relative;
   display: grid;
@@ -170,16 +175,8 @@
   width: 100%;
   height: 100%;
 }
-.hero-section::before { animation: orbitGlow 14s ease-in-out infinite alternate; }
 .float-button { animation: actionEnter .35s ease; }
-.whatsapp-float { animation: actionEnter .35s ease, whatsappFloatRipple 2.4s ease-out 1.2s infinite; }
-.call-float svg { animation: callFloatShake 5s ease-in-out 2s infinite; }
-.contact-actions .btn-whatsapp::after,
-.contact-form .form-submit::after { animation: contactButtonSweep 5s ease-in-out 2s infinite; animation-play-state: paused; }
-.nav-actions .btn-whatsapp::after,
-.nav-actions .btn-navy::after { animation: contactButtonSweep 5s ease-in-out 2s infinite; animation-play-state: running; }
-.contact-section.is-in-view .contact-actions .btn-whatsapp::after,
-.contact-section.is-in-view .contact-form .form-submit::after { animation-play-state: running; }
+.whatsapp-float { animation: whatsappFloatRipple 2.4s ease-out 1.2s infinite; }
 .float-button:hover { transform: translateY(-3px) scale(1.04); }
 .top-float:hover { transform: rotate(-90deg) translateY(-3px) scale(1.04); }
 .faq-item button:focus-visible,
@@ -191,17 +188,9 @@
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@keyframes heroHeadingShimmer {
-  from { background-position: 0% 50%; }
-  to { background-position: 100% 50%; }
-}
 @keyframes whyCardFlip {
   from { opacity: 0; transform: perspective(900px) rotateX(-65deg) translateY(30px); }
   to { opacity: 1; transform: perspective(900px) rotateX(0) translateY(0); }
-}
-@keyframes whyIconRipple {
-  0% { box-shadow: 0 0 0 0 rgba(23,105,170,.45); }
-  70%, 100% { box-shadow: 0 0 0 18px rgba(23,105,170,0); }
 }
 @keyframes serviceCardEnter {
   from { opacity: 0; transform: translateY(46px) scale(.92); filter: blur(10px); }
@@ -232,7 +221,7 @@
   .services-section .section-heading.revealed p,
   .services-grid .service-card.reveal,
   .services-grid .service-card.revealed,
-  .services-grid .service-icon { opacity: 1; transform: none; filter: none; animation: none !important; }
+  .services-grid .service-icon { opacity: 1; transform: none; filter: none; animation: none; }
   .services-section .section-heading::after { transform: scaleX(1); transition: none; }
   .services-grid .service-card,
   .services-grid .service-icon,
@@ -245,7 +234,7 @@
   .services-grid .service-card:hover .service-icon,
   .services-grid .service-card:focus-within .service-icon { color: #fff; background: #1769aa; }
   .services-grid .service-card:hover .service-icon svg,
-  .services-grid .service-card:focus-within .service-icon svg { animation: none !important; transform: none; }
+  .services-grid .service-card:focus-within .service-icon svg { animation: none; transform: none; }
   .services-grid .service-card:hover .service-link-arrow,
   .services-grid .service-link:hover .service-link-arrow,
   .services-grid .service-link:focus-visible .service-link-arrow { transform: none; }
@@ -298,68 +287,61 @@
 .faq-heading.revealed p { transition-delay: .16s; }
 .rto-inner.revealed h2 { transition-delay: .08s; }
 .rto-inner.revealed p { transition-delay: .16s; }
+.rto-section .rto-inner.reveal .rto-copy .eyebrow,
+.rto-section .rto-inner.reveal .rto-copy h2,
+.rto-section .rto-inner.reveal .rto-copy p {
+  transition: opacity .55s cubic-bezier(.22, 1, .36, 1), transform .55s cubic-bezier(.22, 1, .36, 1);
+}
+.rto-section .rto-inner.revealed .rto-copy .eyebrow { transition-delay: 0s; }
+
+.rto-section {
+  animation: rtoBackgroundShift 14s ease infinite;
+  animation-play-state: paused;
+}
+.rto-section.is-in-view { animation-play-state: running; }
+.rto-section .rto-icon {
+  animation: rtoIconPulse 3s ease-out infinite;
+  animation-play-state: paused;
+}
+.rto-section.is-in-view .rto-icon { animation-play-state: running; }
+.rto-inner .rto-whatsapp::after {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  z-index: 0;
+  width: 45%;
+  content: "";
+  background: linear-gradient(110deg, transparent, rgba(255,255,255,.45), transparent);
+  transform: translateX(-160%) skewX(-20deg);
+  animation: rtoButtonSweep 5s ease-in-out 2s infinite;
+  animation-play-state: paused;
+  pointer-events: none;
+}
+.rto-section.is-in-view .rto-whatsapp::after { animation-play-state: running; }
+.rto-whatsapp > .rto-button-label,
+.rto-whatsapp > svg { position: relative; z-index: 1; }
 
 .owner-section .owner-grid.revealed .owner-copy h3 { transition-delay: .08s; }
 .owner-section .owner-grid.revealed .owner-copy p { transition-delay: .16s; }
 .owner-section .owner-grid.revealed .owner-copy .owner-exp { transition-delay: .24s; }
 .owner-section .owner-grid.revealed .owner-copy .btn { transition-delay: .32s; }
-@keyframes modalIn {
-  from { opacity: 0; transform: scale(.96) translateY(12px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
-}
-@keyframes orbitGlow {
-  from { transform: scale(.96); opacity: .55; }
-  to { transform: scale(1.04); opacity: 1; }
-}
 @keyframes actionEnter {
   from { opacity: 0; translate: 0 8px; }
   to { opacity: 1; translate: 0 0; }
-}
-@keyframes contactButtonSweep {
-  0%, 55% { transform: translateX(-160%) skewX(-20deg); }
-  100% { transform: translateX(380%) skewX(-20deg); }
 }
 @keyframes whatsappFloatRipple {
   0% { box-shadow: 0 10px 25px rgba(9,27,50,.22), 0 0 0 0 rgba(37,211,102,.6); }
   70%, 100% { box-shadow: 0 10px 25px rgba(9,27,50,.22), 0 0 0 20px rgba(37,211,102,0); }
 }
-@keyframes callFloatShake {
-  0%, 84%, 100% { transform: rotate(0); }
-  87% { transform: rotate(-16deg); }
-  90% { transform: rotate(14deg); }
-  93% { transform: rotate(-10deg); }
-  96% { transform: rotate(8deg); }
+@keyframes partnerLogoReveal {
+  0% { opacity: 0; transform: translateY(22px) scale(.82) rotate(-3deg); }
+  58% { opacity: 1; transform: translateY(-4px) scale(1.035) rotate(1deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
 }
-@media (max-width: 1100px) {
-  .nav-actions .btn-whatsapp::after { animation-play-state: paused; }
-}
-@media (max-width: 900px) {
-  .nav-links .nav-actions .btn-whatsapp::after,
-  .nav-links .nav-actions .btn-navy::after { animation-play-state: paused; }
-  .nav-links.open .nav-actions .btn-whatsapp::after,
-  .nav-links.open .nav-actions .btn-navy::after { animation-play-state: running; }
-}
-@keyframes loaderLogoIn {
-  from { opacity: 0; transform: scale(.78) translateY(8px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
-}
-@keyframes loaderProgress {
-  0% { transform: translateX(-110%); }
-  50% { transform: translateX(75%); }
-  100% { transform: translateX(210%); }
-}
-@keyframes heroGlowPulse {
-  from { opacity: .35; transform: translate(-50%, -50%) scale(.92); }
-  to { opacity: .7; transform: translate(-50%, -50%) scale(1.08); }
-}
-@keyframes partnerLogoPop {
-  0% { opacity: 0; transform: scale(.55) rotate(-8deg); }
-  65% { opacity: 1; transform: scale(1.07) rotate(1deg); }
-  100% { opacity: 1; transform: none; }
-}
-@keyframes processStepRipple {
-  0% { box-shadow: 0 0 0 0 rgba(23,105,170,.45); }
-  70%, 100% { box-shadow: 0 0 0 18px rgba(23,105,170,0); }
+@keyframes partnerLogoShine {
+  from { left: -70%; }
+  to { left: 130%; }
 }
 @keyframes processCirclePop {
   0% { opacity: 0; transform: scale(.2) rotate(-120deg); }
@@ -369,17 +351,18 @@
   0% { opacity: 0; transform: translateY(18px); }
   100% { opacity: 1; transform: translateY(0); }
 }
-@keyframes contactIconRipple {
-  0% { box-shadow: 0 0 0 0 rgba(255,255,255,.4); }
-  70%, 100% { box-shadow: 0 0 0 12px rgba(255,255,255,0); }
-}
-@keyframes rtoBackgroundShift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+@keyframes processRipple {
+  0% { box-shadow: 0 0 0 0 rgba(23,105,170,.45); }
+  70%, 100% { box-shadow: 0 0 0 18px rgba(23,105,170,0); }
 }
 @keyframes rtoIconPulse {
   0% { box-shadow: 0 0 0 0 rgba(216,184,90,.55); }
   70%, 100% { box-shadow: 0 0 0 22px rgba(216,184,90,0); }
+}
+@keyframes rtoBackgroundShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 @keyframes rtoButtonSweep {
   0%, 55% { transform: translateX(-160%) skewX(-20deg); }
@@ -389,10 +372,7 @@
 @media (prefers-reduced-motion: reduce) {
   #root { animation: none; }
   .scroll-progress { display: none; }
-  .navbar .nav-links { transform: none !important; transition: opacity .01ms linear, visibility .01ms linear; }
-  .page-loader,
-  .page-loader-content img,
-  .page-loader-line span { animation: none; transition: none; }
+  .navbar .nav-links { transform: none; transition: opacity .01ms linear, visibility .01ms linear; }
   .reveal,
   .reveal.revealed,
   .reveal.reveal-from-left,
@@ -428,6 +408,8 @@
   .section-copy.about-copy-reveal.reveal .about-feature-list > div,
   .section-copy.about-copy-reveal.revealed .about-feature-list > div { opacity: 1; transform: none; transition: none; }
   .section-heading::after { transform: none; transition: none; }
+  .process-section .section-heading .eyebrow,
+  .process-section .section-heading h2 { opacity: 1; transform: none; transition: none; }
   .process-grid.reveal::before { transform: none; transition: none; }
   .process-grid.reveal,
   .process-grid.revealed,
@@ -436,16 +418,17 @@
   .process-grid .process-step .step-number,
   .process-grid.revealed .process-step .step-number,
   .process-grid .process-step h3,
-  .process-grid .process-step p { opacity: 1; transform: none; transition: none; }
+  .process-grid .process-step p,
+  .process-grid .process-step .step-number-hover { opacity: 1; transform: none; transition: none; }
   .process-grid.revealed .process-step .step-number,
   .process-grid .process-step .step-number::after { animation: none; }
-  .process-grid.revealed .process-step .step-number::after,
   .process-grid.revealed .process-step h3,
   .process-grid.revealed .process-step p { animation: none; }
-  .process-grid.revealed .process-step:hover .step-number { transform: none; }
+  .process-grid.revealed .process-step:hover .step-number-hover { transform: none; }
   .rto-section,
   .rto-section .rto-icon,
   .rto-section .rto-whatsapp::after { animation: none; }
+  .rto-section .rto-icon { transition: none; }
   .rto-section .rto-inner.reveal .rto-copy .eyebrow,
   .rto-section .rto-inner.reveal .rto-copy h2,
   .rto-section .rto-inner.reveal .rto-copy p { opacity: 1; transform: none; transition: none; }
@@ -465,15 +448,13 @@
   .contact-details.revealed .contact-brand,
   .contact-details.revealed .contact-detail,
   .contact-details.revealed .contact-actions { opacity: 1; transform: none; transition: none; }
-  .contact-section .contact-detail > svg,
-  .contact-section.is-in-view .contact-detail > svg { animation: none; }
   .why-card:hover,
   .gallery-card:hover,
   .testimonial-card:hover,
-  .map-card:hover,
   .contact-details:hover,
   .contact-form-wrap:hover,
   .process-step:hover .step-number,
+  .rto-inner:hover .rto-icon,
   .stat-item:hover,
   .stat-item:hover .stat-icon,
   .btn:hover,
@@ -500,7 +481,6 @@
   .contact-detail > svg,
   .contact-details,
   .contact-form-wrap,
-  .map-card,
   .footer-grid a,
   .brand,
   .brand > span,
@@ -523,7 +503,7 @@
   .why-us-section .why-heading .eyebrow,
   .why-us-section .why-heading h2,
   .why-us-section .why-card,
-  .why-us-section .why-icon { opacity: 1; transform: none; animation: none !important; transition: none; }
+  .why-us-section .why-icon { opacity: 1; transform: none; animation: none; transition: none; }
   .why-us-section .why-heading::after { transform: scaleX(1); transition: none; }
   .why-us-section .why-card::before { display: none; }
   .why-us-section .why-card:hover { box-shadow: none; }
@@ -533,11 +513,7 @@
   .hero-glow,
   .float-button { animation: none; }
   .whatsapp-float,
-  .call-float svg,
-  .nav-actions .btn-whatsapp::after,
-  .nav-actions .btn-navy::after,
-  .contact-actions .btn-whatsapp::after,
-  .contact-form .form-submit::after { animation: none; }
+  .call-float svg { animation: none; }
   .contact-actions .btn svg,
   .contact-form .form-submit svg,
   .nav-actions .btn svg,
@@ -582,7 +558,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-logo-sway::after { animation: heroShine 6s ease-in-out infinite !important; }
+  .hero-logo-sway::after { animation: none; }
 }
 
 /* Privacy Notice section animations */
@@ -678,6 +654,17 @@
   .privacy-section .privacy-card a {
     transition: none;
     background-size: 100% 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html body #root,
+  html body #root *,
+  html body #root *::before,
+  html body #root *::after {
+    animation: none;
+    transition: none;
   }
 }
 

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRight, Award, Briefcase, CarFront, Check, ChevronLeft,
+  ArrowRight, Briefcase, CarFront, Check, ChevronLeft,
   ChevronRight, ExternalLink, FileCheck, HeartPulse, House, Mail, MapPin,
   Menu, MessageCircle, Milk, Motorbike, PawPrint, Phone, ShieldCheck,
   ShieldPlus, Sparkles, Store, Truck, Umbrella, UserRound, Users, X
 } from "lucide-react";
-import { siteConfig } from "../config/siteConfig";
+import { getWhatsAppUrl, siteConfig } from "../config/siteConfig";
 import { services } from "../data/services";
 import { partnerGroups } from "../data/partners";
 import { faqs } from "../data/faq";
@@ -13,17 +13,21 @@ import { clients } from "../data/clients";
 import { testimonials } from "../data/testimonials";
 import useScrollReveal from "../hooks/useScrollReveal";
 import PrivacyNotice from "../components/PrivacyNotice";
+import BusinessFacts from "../components/BusinessFacts";
 
 const navItems = [
   ["Home", "home"], ["About", "about"],
-  ["Providers", "providers"], ["Why Choose Us", "why-us"],
-  ["Gallery", "gallery"], ["Contact", "contact"],
+  ["Services", "services"], ["Providers", "providers"],
+  ["Why Us", "why-us"], ["Gallery", "gallery"],
+  ["FAQ", "faq"], ["Contact", "contact"], ["Visit", "location"],
 ];
 const currentYear = new Date().getFullYear();
+const consentedClients = clients.filter((item) => item.consent === true);
+const consentedTestimonials = testimonials.filter((item) => item.consent === true);
 
-function WhatsAppLink({ message, className = "", children, title }) {
-  const url = `https://wa.me/${siteConfig.whatsapp}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
-  return <a className={className} href={url} target="_blank" rel="noopener noreferrer" title={title}>{children}</a>;
+function WhatsAppLink({ message, className = "", children, title, ariaLabel }) {
+  const url = getWhatsAppUrl(message || "Hello Sohal Insurance, I would like to discuss an enquiry.");
+  return <a className={className} href={url} target="_blank" rel="noopener noreferrer" title={title} aria-label={ariaLabel}>{children}</a>;
 }
 
 function CountUp({ value, duration = 1800 }) {
@@ -34,9 +38,7 @@ function CountUp({ value, duration = 1800 }) {
 }
 
 function AnimatedNumber({ value, target, suffix, duration }) {
-  const [count, setCount] = useState(() => (
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? target : 0
-  ));
+  const [count, setCount] = useState(target);
   const numberRef = useRef(null);
 
   useEffect(() => {
@@ -84,10 +86,15 @@ function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("home");
   const progressRef = useRef(null);
+  const scrolledRef = useRef(false);
 
   useEffect(() => {
     const updateScrollState = () => {
-      setScrolled(window.scrollY > 24);
+      const nextScrolled = window.scrollY > 24;
+      if (scrolledRef.current !== nextScrolled) {
+        scrolledRef.current = nextScrolled;
+        setScrolled(nextScrolled);
+      }
       if (progressRef.current) {
         const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
         const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
@@ -126,15 +133,15 @@ function Navbar() {
       <div className="topbar">
         <div className="container topbar-inner">
           <span><ShieldCheck size={15} /> {siteConfig.businessName}</span>
-          <span className="topbar-location-desktop"><MapPin size={15} /> Hajipur, Talwara, mukerian, Dasuya &amp; Pan India</span>
-          <span className="topbar-location-mobile"><MapPin size={15} /> Hajipur, Punjab</span>
-          <a href={`tel:${siteConfig.phoneLink}`}><Phone size={15} /> {siteConfig.phone}</a>
+          <span className="topbar-location-desktop"><MapPin size={15} /> <span>Hajipur, Talwara, Mukerian, Dasuya &amp; Pan India</span></span>
+          <span className="topbar-location-mobile"><MapPin size={15} /> <span>Hajipur &amp; Pan India</span></span>
+          <a href={`tel:${siteConfig.phoneLink}`}><Phone size={15} /> +91 {siteConfig.phone}</a>
         </div>
       </div>
       <header className={`navbar ${scrolled ? "scrolled" : ""}`}>
         <div className="container nav-inner">
           <a className="brand" href="#home" onClick={closeMenu} aria-label="Sohal Insurance home">
-            <img className="brand-logo" src="/images/Sohal-Insurance-Hero-Logo.webp" alt="" aria-hidden="true" />
+            <img className="brand-logo" src="/images/Sohal-Insurance-Hero-Logo.webp" alt="" aria-hidden="true" width={800} height={800} />
             <span>SOHAL <strong>INSURANCE</strong></span>
           </a>
           <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="primary-navigation" aria-label="Toggle navigation" onClick={() => setOpen(!open)}>
@@ -146,7 +153,7 @@ function Navbar() {
             ))}
             <div className="nav-actions">
               <WhatsAppLink className="btn btn-whatsapp small" message="Hello Sohal Insurance, I would like insurance assistance."><MessageCircle size={16} /> WhatsApp Us</WhatsAppLink>
-              <a className="btn btn-navy small" href="#contact" onClick={closeMenu}>Get Assistance</a>
+              <a className="btn btn-navy small" href="#contact" onClick={closeMenu}>Contact Us</a>
             </div>
           </nav>
         </div>
@@ -162,9 +169,9 @@ function Hero() {
       <div className="container hero-grid">
         <div className="hero-copy">
           <div className="eyebrow"><Sparkles size={15} /> Insurance guidance for every need</div>
-          <h1><span className="hero-heading-line">Protect What Matters</span><span className="hero-heading-line hero-heading-highlight">Most. Secure Your Future.</span></h1>
-          <p className="hero-description">Your trusted insurance consultant for vehicle, health, life, and business insurance. Get professional guidance and assistance for your insurance needs.</p>
-          <div className="experience-badge"><Award size={22} /><div><strong><CountUp value="15+ Years" duration={2200} /></strong><span>of Trusted Insurance Advisor</span></div></div>
+          <h1><span className="hero-heading-line">Insurance Enquiries</span><span className="hero-heading-line hero-heading-highlight">Clear Local Guidance.</span></h1>
+          <p className="hero-description">Sohal Insurance provides consultancy and facilitation for vehicle, health, life, property and business enquiries. Insurers determine available products, eligibility and policy terms.</p>
+          <div className="experience-badge"><CarFront size={22} /><div><strong><CountUp value={siteConfig.experience.vehicleInsurance} duration={2200} /></strong><span>of vehicle insurance experience</span></div></div>
           <div className="hero-actions">
             <a className="btn btn-gold" href="#providers">Explore Our Partners <ArrowRight size={18} /></a>
             <WhatsAppLink className="btn btn-glass-whatsapp" message="Hello Sohal Insurance, I would like to discuss my insurance needs."><MessageCircle size={18} /> WhatsApp Us</WhatsAppLink>
@@ -193,9 +200,9 @@ function Hero() {
 
 function TrustStats() {
   const stats = [
-    [siteConfig.experience.vehicleInsurance, "Vehicle Insurance Experience", Award],
+    [siteConfig.experience.vehicleInsurance, "Vehicle Insurance Experience", CarFront],
     ["Multiple Categories", "Insurance Assistance", ShieldCheck],
-    ["Local Expertise", "Mukerian, Hajipur, Talwara, Dasuya & nearby areas", MapPin],
+    ["Local Service Area", "Mukerian, Hajipur, Talwara, Dasuya & nearby areas", MapPin],
   ];
   return (
     <section className="stats-strip">
@@ -216,52 +223,19 @@ function About() {
     <section className="section" id="about">
       <div className="container split-grid">
         <div className="about-image reveal about-image-reveal">
-          <img loading="lazy" src="/images/Insurance-Guidance.png" alt="Hands completing insurance paperwork" />
+          <img loading="lazy" src="/images/Insurance-Guidance.webp" alt="Hands completing insurance paperwork" width={1000} height={668} />
           <div className="image-caption"><ShieldCheck /><span><strong>Guidance with clarity</strong><small>Customer-focused support</small></span></div>
         </div>
         <div className="section-copy reveal about-copy-reveal">
           <div className="eyebrow navy about-eyebrow">About Sohal Insurance</div>
-          <h2 className="about-title">Insurance Guidance You Can Trust</h2>
-          <p className="about-description">At Sohal Insurance, an IRDAI-licensed insurance consultancy, we help individuals, families, and businesses explore insurance solutions for their protection needs. From vehicle insurance to health and life insurance, our focus is on providing clear guidance and assistance throughout the process.</p>
+          <h2 className="about-title">Guidance for Insurance Enquiries</h2>
+          <p className="about-description">Sohal Insurance provides consultancy and facilitation for individuals, families and businesses exploring insurance enquiries. We can help organise questions and identify policy information to review; insurers decide product availability, eligibility and terms.</p>
           <div className="feature-list about-feature-list">
-            <div className="about-credentials">
-              <div><span><Check size={15} /></span>IRDAI-licensed insurance consultant</div>
-              <div><span><Check size={15} /></span>AMFI-registered mutual fund distributor</div>
-            </div>
             {["Personalised guidance", "Multiple insurance categories", "Clear communication", "Vehicle documentation assistance", "Customer-focused support"].map((item) => (
               <div key={item}><span><Check size={15} /></span>{item}</div>
             ))}
           </div>
           <a className="btn btn-navy about-action" href="#contact">Talk to Our Consultant <ArrowRight size={18} /></a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function OwnerProfile() {
-  return (
-    <section className="section owner-section">
-      <div className="container">
-        <div className="section-heading light reveal reveal-from-scale">
-          <div className="eyebrow">Insurance Consultant</div>
-          <h2>Meet Your Insurance Consultant</h2>
-        </div>
-        <div className="owner-grid reveal reveal-from-left">
-          <div className="owner-photo">
-            {siteConfig.ownerName ? <img src={siteConfig.ownerPhoto} alt={siteConfig.ownerName} loading="lazy" decoding="async" /> : (
-              <div className="owner-placeholder"><UserRound size={92} /><span>Profile photo</span></div>
-            )}
-          </div>
-          <div className="owner-copy">
-            <div className="eyebrow gold">Owner / Insurance Consultant</div>
-            <h3 className="owner-name">{siteConfig.ownerName || "Insurance Consultant"}</h3>
-            <p>{siteConfig.ownerBio || "Professional insurance guidance for vehicle, health, life, and business protection needs in Hajipur, Talwara, mukerian, Dasuya & Pan India."}</p>
-            <div className="owner-exp">
-              <div><strong><CountUp value="15+ Years" /></strong><span>Experience in Insurance</span></div>
-            </div>
-            <WhatsAppLink className="btn btn-gold" message="Hello Sohal Insurance, I would like to speak with a consultant.">Talk to the Consultant <ArrowRight size={18} /></WhatsAppLink>
-          </div>
         </div>
       </div>
     </section>
@@ -289,8 +263,8 @@ function ServicesSection() {
       <div className="container">
         <div className="section-heading reveal">
           <div className="eyebrow">What We Help With</div>
-          <h2>Our Insurance Services</h2>
-          <p>Tell us what you need to protect. We explain the options in simple language and guide you through the process.</p>
+          <h2>Insurance and Enquiry Categories</h2>
+          <p>Explore insurance enquiry categories and general consultation topics. Availability and any required authorisation must be confirmed before proceeding.</p>
         </div>
         <div className="services-grid">
           {services.map((service, index) => {
@@ -305,12 +279,34 @@ function ServicesSection() {
                 <div className="service-icon"><Icon size={26} aria-hidden="true" /></div>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
+                <a className="service-link service-page-link" href={service.path}>
+                  Read service guidance <ArrowRight className="service-link-arrow" size={16} aria-hidden="true" />
+                </a>
                 <WhatsAppLink className="service-link" message={message}>
                   Ask on WhatsApp <ArrowRight className="service-link-arrow" size={16} aria-hidden="true" />
                 </WhatsAppLink>
               </article>
             );
           })}
+        </div>
+        <p className="services-directory-link reveal reveal-from-bottom"><a href="/services">Browse all insurance and consultation pages <ArrowRight size={16} aria-hidden="true" /></a></p>
+      </div>
+    </section>
+  );
+}
+
+function AreasWeServe() {
+  return (
+    <section className="section areas-strip" aria-labelledby="areas-we-serve-heading">
+      <div className="container">
+        <div>
+          <div className="eyebrow navy">Where to reach us</div>
+          <h2 id="areas-we-serve-heading">Areas we serve</h2>
+          <p>Enquiries from Hajipur, Mukerian, Talwara and Dasuya can usually start by phone or WhatsApp, or with a visit to our Hajipur office.</p>
+        </div>
+        <div className="areas-strip-links">
+          <a className="btn btn-navy" href="/areas-we-serve">Local area information</a>
+          <a className="btn btn-outline-dark" href="/pan-india-insurance-support">Pan India insurance support</a>
         </div>
       </div>
     </section>
@@ -323,16 +319,20 @@ function Partners() {
       <div className="container">
         <div className="section-heading reveal reveal-from-bottom">
           <div className="eyebrow navy">Insurance &amp; Investments</div>
-          <h2>Our Insurance &amp; Investment Partners</h2>
-          <p>We work with insurance providers and mutual fund partners to support your financial needs.</p>
+          <h2>Provider Brands</h2>
+          <p>These are provider brands shown in the existing website. Confirm current products and any required authorisation before proceeding.</p>
         </div>
-        {partnerGroups.map((group) => (
-          <div className={`partner-group reveal reveal-from-bottom${group.partners.length === 1 ? " partner-group-single" : group.partners.length === 2 ? " partner-group-two" : ""}`} key={group.title}>
+        {partnerGroups.map((group, groupIndex) => (
+          <div
+            className={`partner-group reveal reveal-from-bottom${group.partners.length === 1 ? " partner-group-single" : group.partners.length === 2 ? " partner-group-two" : ""}`}
+            key={group.title}
+            style={{ "--group-d": `${groupIndex * 120}ms` }}
+          >
             <h3>{group.title}</h3>
             <div className="partner-grid">
-              {group.partners.map(({ name, logo }, index) => (
+              {group.partners.map(({ name, logo, width, height }, index) => (
                 <div className={`partner-logo${logo ? "" : " text-logo"}`} key={name} role="img" aria-label={name} tabIndex={0} style={{ "--d": `${index * 90}ms` }}>
-                  {logo ? <img src={logo} alt={name} loading="lazy" decoding="async" /> : <span>{name}</span>}
+                  {logo ? <img src={logo} alt={name} loading="lazy" decoding="async" width={width} height={height} /> : <span>{name}</span>}
                 </div>
               ))}
             </div>
@@ -348,7 +348,7 @@ function WhyChooseUs() {
   const headingRef = useRef(null);
   const cardRefs = useRef([]);
   const items = [
-    [Award, "Experienced Guidance", "Benefit from long-standing experience in vehicle insurance and growing expertise across life and health insurance."],
+    [CarFront, "Vehicle Insurance Experience", `${siteConfig.experience.vehicleInsurance} of vehicle insurance experience, with enquiries across the categories listed on this site.`],
     [ShieldCheck, "Multiple Insurance Categories", "Explore assistance across vehicle, personal, property, health, life, and business insurance needs."],
     [UserRound, "Personalised Assistance", "Discuss your requirement and receive guidance suited to your circumstances."],
     [MessageCircle, "Clear Communication", "Understand policy details and the enquiry process in straightforward language."],
@@ -365,8 +365,7 @@ function WhyChooseUs() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion || !("IntersectionObserver" in window)) {
       revealAll();
-      if (!reducedMotion) section.classList.add("is-in-view");
-      return () => section.classList.remove("is-in-view");
+      return undefined;
     }
 
     const revealObserver = new IntersectionObserver((entries) => {
@@ -378,16 +377,7 @@ function WhyChooseUs() {
       });
     }, { threshold: 0.12 });
     revealTargets.forEach((element) => revealObserver.observe(element));
-
-    const visibilityObserver = new IntersectionObserver(([entry]) => {
-      section.classList.toggle("is-in-view", entry.isIntersecting);
-    }, { threshold: 0.12 });
-    visibilityObserver.observe(section);
-
-    return () => {
-      revealObserver.disconnect();
-      visibilityObserver.disconnect();
-    };
+    return () => revealObserver.disconnect();
   }, []);
 
   return (
@@ -421,7 +411,8 @@ function RTOSection() {
 
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    if (!section) return undefined;
+
     if (!("IntersectionObserver" in window)) {
       section.classList.add("is-in-view");
       return undefined;
@@ -436,7 +427,7 @@ function RTOSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="rto-section">
+    <section className="rto-section" ref={sectionRef}>
       <div className="container rto-inner reveal reveal-from-left">
         <div className="rto-icon"><FileCheck /></div>
         <div className="rto-copy">
@@ -444,7 +435,10 @@ function RTOSection() {
           <h2>Need Help With Vehicle Documentation?</h2>
           <p>Get assistance with vehicle-related documentation and RTO consultation. This includes general paperwork guidance, with no claim of government affiliation or guaranteed approval.</p>
         </div>
-        <WhatsAppLink className="btn btn-whatsapp rto-whatsapp" message="Hello Sohal Insurance, I need assistance with vehicle documentation or RTO consultation.">WhatsApp for Assistance <MessageCircle size={18} /></WhatsAppLink>
+        <WhatsAppLink className="btn btn-whatsapp rto-whatsapp" message="Hello Sohal Insurance, I need assistance with vehicle documentation or RTO consultation.">
+          <span className="rto-button-label">WhatsApp for Assistance</span>
+          <MessageCircle size={18} aria-hidden="true" />
+        </WhatsAppLink>
       </div>
     </section>
   );
@@ -461,7 +455,8 @@ function Process() {
 
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    if (!section) return undefined;
+
     if (!("IntersectionObserver" in window)) {
       section.classList.add("is-in-view");
       return undefined;
@@ -476,7 +471,7 @@ function Process() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="section process-section">
+    <section className="section process-section" ref={sectionRef}>
       <div className="container">
         <div className="section-heading reveal reveal-from-right">
           <div className="eyebrow navy">How It Works</div>
@@ -485,7 +480,9 @@ function Process() {
         <div className="process-grid reveal">
           {steps.map(([number, title, text, Icon], index) => (
             <div className="process-step" key={number} style={{ "--d": `${index * 160}ms` }}>
-              <div className="step-number">{number}</div>
+              <div className="step-number-hover">
+                <div className="step-number">{number}</div>
+              </div>
               <div className="step-icon"><Icon /></div>
               <h3>{title}</h3>
               <p>{text}</p>
@@ -514,11 +511,11 @@ function Gallery() {
         return;
       }
       if (event.key === "ArrowRight") {
-        setActive((index) => (index + 1) % clients.length);
+        setActive((index) => (index + 1) % consentedClients.length);
         return;
       }
       if (event.key === "ArrowLeft") {
-        setActive((index) => (index - 1 + clients.length) % clients.length);
+        setActive((index) => (index - 1 + consentedClients.length) % consentedClients.length);
         return;
       }
       if (event.key !== "Tab") return;
@@ -555,11 +552,11 @@ function Gallery() {
           <div className="eyebrow navy">Our Moments</div>
           <h2>Customer Moments &amp; Service Gallery</h2>
         </div>
-        {clients.length ? (
+        {consentedClients.length ? (
           <div className="gallery-grid">
-            {clients.map((item, index) => (
+            {consentedClients.map((item, index) => (
               <button type="button" className="gallery-card reveal reveal-from-scale" key={item.src} onClick={() => setActive(index)}>
-                <img loading="lazy" src={item.src} alt={item.alt} />
+                <img loading="lazy" src={item.src} alt={item.alt} width={800} height={600} />
               </button>
             ))}
           </div>
@@ -573,9 +570,9 @@ function Gallery() {
       {active !== null && (
         <div ref={lightboxRef} className="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image" tabIndex={-1}>
           <button ref={closeButtonRef} type="button" className="modal-close" aria-label="Close" onClick={() => setActive(null)}><X /></button>
-          <button type="button" className="lightbox-nav prev" aria-label="Previous image" onClick={() => setActive((active - 1 + clients.length) % clients.length)}><ChevronLeft /></button>
-          <img src={clients[active].src} alt={clients[active].alt} />
-          <button type="button" className="lightbox-nav next" aria-label="Next image" onClick={() => setActive((active + 1) % clients.length)}><ChevronRight /></button>
+          <button type="button" className="lightbox-nav prev" aria-label="Previous image" onClick={() => setActive((active - 1 + consentedClients.length) % consentedClients.length)}><ChevronLeft /></button>
+          <img src={consentedClients[active].src} alt={consentedClients[active].alt} width={800} height={600} />
+          <button type="button" className="lightbox-nav next" aria-label="Next image" onClick={() => setActive((active + 1) % consentedClients.length)}><ChevronRight /></button>
         </div>
       )}
     </section>
@@ -590,10 +587,10 @@ function Testimonials() {
           <div className="eyebrow navy">Customer Feedback</div>
           <h2>What Our Customers Say</h2>
         </div>
-        {testimonials.length ? (
+        {consentedTestimonials.length ? (
           <div className="testimonial-grid">
-            {testimonials.map((item) => (
-              <article className="testimonial-card reveal reveal-from-bottom" key={item.name}>
+            {consentedTestimonials.map((item, index) => (
+              <article className="testimonial-card reveal reveal-from-bottom" key={`${item.name}-${item.category}-${index}`}>
                 <p>{item.review}</p>
                 <strong>{item.name}</strong>
                 <span>{item.category}</span>
@@ -611,7 +608,7 @@ function Testimonials() {
 function FAQ() {
   const [open, setOpen] = useState(0);
   return (
-    <section className="section faq-section">
+    <section className="section faq-section" id="faq">
       <div className="container faq-layout">
         <div className="faq-heading reveal reveal-from-left">
           <div className="eyebrow navy">Questions &amp; Answers</div>
@@ -620,7 +617,11 @@ function FAQ() {
         </div>
         <div className="accordion reveal reveal-from-right">
           {faqs.map((item, index) => (
-            <div className={`faq-item ${open === index ? "open" : ""}`} key={item.question}>
+            <div
+              className={`faq-item reveal reveal-from-bottom ${open === index ? "open" : ""}`}
+              key={item.question}
+              style={{ "--reveal-delay": `${Math.min(index, 5) * 55}ms` }}
+            >
               <button type="button" aria-expanded={open === index} aria-controls={`faq-answer-${index}`} onClick={() => setOpen(open === index ? -1 : index)}>
                 <span>{item.question}</span><ChevronRight />
               </button>
@@ -665,7 +666,7 @@ function ContactForm() {
     const now = new Date();
     const consentDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
     const text = `Hello Sohal Insurance,\n\nName: ${name}\nMobile: ${phone}\nEmail: ${email || "Not provided"}\nInsurance Category: ${form.category}\nMessage: ${message}\nConsent: Agreed to Privacy Notice v${siteConfig.privacy.version} on ${consentDate}`;
-    window.open(`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    window.open(getWhatsAppUrl(text), "_blank", "noopener,noreferrer");
   };
   const fields = [
     ["name", "Full Name", "text", "Enter your name", 60],
@@ -691,7 +692,11 @@ function ContactForm() {
         <label htmlFor="category">Insurance Category *</label>
         <select id="category" name="category" value={form.category} onChange={update} required aria-required="true" aria-invalid={!!errors.category} aria-describedby={errors.category ? "category-error" : undefined}>
           <option value="">Select a category</option>
-          {[...services.map((item) => item.title), "Other"].map((item) => <option key={item} value={item}>{item}</option>)}
+          {[...services, { title: "Other" }].map((item) => (
+            <option key={item.title} value={item.title}>
+              {item.title}
+            </option>
+          ))}
         </select>
         {errors.category && <span id="category-error" className="field-error" role="alert">{errors.category}</span>}
       </div>
@@ -709,51 +714,29 @@ function ContactForm() {
         {errors.consent && <span id="consent-error" className="field-error" role="alert">{errors.consent}</span>}
       </div>
       <button className="btn btn-navy form-submit" type="submit">Send Enquiry on WhatsApp <MessageCircle size={18} /></button>
-      <p className="form-note">This opens WhatsApp with your message ready to send. Your details reach us only when you press Send in WhatsApp. See our <a href="#privacy">Privacy Notice</a>.</p>
+      <p className="form-note">This opens WhatsApp with your message ready to send. Your details reach us only when you press Send in WhatsApp. Never share an OTP, password, PIN, or bank/card details. See our <a href="#privacy">Privacy Notice</a>.</p>
     </form>
   );
 }
 
 function GoogleMap() {
-  const [mapLoaded, setMapLoaded] = useState(() => !("IntersectionObserver" in window));
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return undefined;
-    if (!("IntersectionObserver" in window)) return undefined;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setMapLoaded(true);
-        observer.disconnect();
-      }
-    }, { rootMargin: "300px" });
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section ref={sectionRef} className="section map-section">
+    <section id="location" className="section map-section">
       <div className="container">
         <div className="map-card reveal reveal-from-scale">
-          {mapLoaded ? (
-            <iframe
-              src={siteConfig.googleMaps.embedUrl}
-              width="100%"
-              height="400"
-              style={{ border: 0 }}
-              sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              title="Sohal Insurance Google Maps Location"
-              allowFullScreen
-            />
-          ) : (
-            <div className="map-placeholder" aria-hidden="true" />
-          )}
+          <iframe
+            src={siteConfig.googleMaps.embedUrl}
+            width="100%"
+            height="400"
+            style={{ border: 0 }}
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            title="Sohal Insurance Google Maps Location"
+            allowFullScreen
+          />
           <div className="map-actions">
-            <a className="btn btn-navy" href={siteConfig.googleMaps.url} target="_blank" rel="noopener noreferrer">Get Directions <ExternalLink size={17} /></a>
+            <a className="btn btn-navy" href={siteConfig.googleMaps.directionsUrl} target="_blank" rel="noopener noreferrer">Get Directions <ExternalLink size={17} /></a>
             <a className="btn btn-outline-dark" href={siteConfig.googleMaps.url} target="_blank" rel="noopener noreferrer">View on Google Maps <ExternalLink size={17} /></a>
           </div>
         </div>
@@ -763,26 +746,8 @@ function GoogleMap() {
 }
 
 function Contact() {
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    if (!("IntersectionObserver" in window)) {
-      section.classList.add("is-in-view");
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => section.classList.toggle("is-in-view", entry.isIntersecting),
-      { threshold: 0.12 }
-    );
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section ref={sectionRef} className="section contact-section" id="contact">
+    <section className="section contact-section" id="contact">
       <div className="container">
         <div className="section-heading reveal reveal-from-top">
           <div className="eyebrow navy">Get in Touch</div>
@@ -791,11 +756,11 @@ function Contact() {
         <div className="contact-grid">
           <div className="contact-details reveal reveal-from-left">
             <div className="contact-brand">
-              <img className="contact-brand-logo" src="/images/Sohal-Insurance-Hero-Logo.webp" alt="" aria-hidden="true" />
+              <img className="contact-brand-logo" src="/images/Sohal-Insurance-Hero-Logo.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width={800} height={800} />
               <h3>{siteConfig.businessName}</h3>
             </div>
             <div className="contact-detail"><MapPin /><div><span>Address</span><p>{siteConfig.address}</p></div></div>
-            <div className="contact-detail"><Phone /><div><span>Mobile</span><a href={`tel:${siteConfig.phoneLink}`}>{siteConfig.phone}</a></div></div>
+            <div className="contact-detail"><Phone /><div><span>Mobile</span><a href={`tel:${siteConfig.phoneLink}`}>+91 {siteConfig.phone}</a></div></div>
             <div className="contact-detail"><MessageCircle /><div><span>WhatsApp</span><WhatsAppLink message="Hello Sohal Insurance, I would like insurance assistance.">+91 {siteConfig.phone}</WhatsAppLink></div></div>
             {siteConfig.email && <div className="contact-detail"><Mail /><div><span>Email</span><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></div></div>}
             <div className="contact-actions">
@@ -816,7 +781,7 @@ function Footer() {
       <div className="container footer-grid">
         <div className="footer-brand reveal reveal-from-left">
           <a className="brand footer-logo" href="#home"><span>SOHAL <strong>INSURANCE</strong></span></a>
-          <p>Professional insurance guidance for vehicle, health, life, business, and property protection needs.</p>
+          <p>Insurance consultancy and facilitation for enquiries about vehicle, health, life, property and business categories.</p>
           <div className="footer-socials" aria-label="Social media">
             {siteConfig.socialLinks.instagram && (
               <a href={siteConfig.socialLinks.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
@@ -832,11 +797,11 @@ function Footer() {
             </span>
           </div>
         </div>
-        <div className="reveal reveal-from-bottom"><h3>Quick Links</h3><a href="#home">Home</a><a href="#about">About</a><a href="#providers">Providers</a><a href="#contact">Contact</a><a href="#privacy">Privacy Notice</a></div>
-        <div className="reveal reveal-from-bottom"><h3>Insurance Services</h3><a href="#contact">Vehicle Insurance</a><a href="#contact">Health Insurance</a><a href="#contact">Life Insurance</a><a href="#contact">Mutual Fund</a><a href="#contact">Business Insurance</a><a href="#contact">RTO Consultant</a></div>
-        <div className="reveal reveal-from-bottom"><h3>Contact</h3><p>{siteConfig.address}</p><a href={`tel:${siteConfig.phoneLink}`}>Mobile: {siteConfig.phone}</a><WhatsAppLink message="Hello Sohal Insurance, I would like insurance assistance.">WhatsApp: +91 {siteConfig.phone}</WhatsAppLink></div>
+        <div className="reveal reveal-from-bottom"><h3>Quick Links</h3><a href="#home">Home</a><a href="/about">About</a><a href="/services">All services</a><a href="/areas-we-serve">Areas we serve</a><a href="/pan-india-insurance-support">Pan India support</a><a href="#providers">Providers</a><a href="/faq">FAQ</a><a href="/blog">Guides</a><a href="/contact">Contact</a><a href="#privacy">Privacy Notice</a></div>
+        <div className="reveal reveal-from-bottom"><h3>Insurance Services</h3><a href="/car-insurance">Car Insurance</a><a href="/health-insurance">Health Insurance</a><a href="/life-insurance">Life Insurance</a><a href="/pet-insurance">Pet Insurance</a><a href="/cattle-insurance">Cattle Insurance</a><a href="/rto-consultation">RTO Consultation</a></div>
+        <div className="reveal reveal-from-bottom"><h3>Contact</h3><p>{siteConfig.address}</p><a href={`tel:${siteConfig.phoneLink}`}>Mobile: +91 {siteConfig.phone}</a><WhatsAppLink message="Hello Sohal Insurance, I would like insurance assistance.">WhatsApp: +91 {siteConfig.phone}</WhatsAppLink></div>
       </div>
-      <div className="container footer-bottom"><span>© {currentYear} {siteConfig.businessName}. All rights reserved.</span></div>
+      <div className="container footer-bottom reveal reveal-from-bottom"><span>© {currentYear} {siteConfig.businessName}. All rights reserved.</span></div>
     </footer>
   );
 }
@@ -844,9 +809,17 @@ function Footer() {
 function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
   const [contentVisible, setContentVisible] = useState(false);
+  const showTopRef = useRef(false);
   useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 600);
+    const onScroll = () => {
+      const nextShowTop = window.scrollY > 600;
+      if (showTopRef.current !== nextShowTop) {
+        showTopRef.current = nextShowTop;
+        setShowTop(nextShowTop);
+      }
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => {
@@ -864,9 +837,9 @@ function FloatingActions() {
     return () => observer.disconnect();
   }, []);
   return (
-    <div className={`floating-actions ${contentVisible ? "content-visible" : ""}`}>
-      <WhatsAppLink className="float-button whatsapp-float" message="Hello Sohal Insurance, I would like insurance assistance." title="WhatsApp Sohal Insurance"><MessageCircle /><span>WhatsApp</span></WhatsAppLink>
-      <a className="float-button call-float" href={`tel:${siteConfig.phoneLink}`} title="Call Sohal Insurance"><Phone /><span>Call Now</span></a>
+    <div className={`floating-actions${showTop ? " is-visible" : ""}${contentVisible ? " content-visible" : ""}`}>
+      <WhatsAppLink className="float-button whatsapp-float" message="Hello Sohal Insurance, I would like insurance assistance." title="WhatsApp Sohal Insurance" ariaLabel="WhatsApp Sohal Insurance"><MessageCircle /><span aria-hidden="true">WhatsApp</span></WhatsAppLink>
+      <a className="float-button call-float" href={`tel:${siteConfig.phoneLink}`} title="Call Sohal Insurance" aria-label="Call Sohal Insurance"><Phone /><span aria-hidden="true">Call Now</span></a>
       {showTop && <button className="float-button top-float" type="button" title="Back to top" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}><ChevronRight /><span>Top</span></button>}
     </div>
   );
@@ -881,8 +854,9 @@ export default function Home() {
         <Hero />
         <TrustStats />
         <About />
-        <OwnerProfile />
+        <BusinessFacts />
         <ServicesSection />
+        <AreasWeServe />
         <Partners />
         <WhyChooseUs />
         <RTOSection />

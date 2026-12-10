@@ -1,0 +1,165 @@
+import { useEffect } from "react";
+import { siteConfig } from "../config/siteConfig";
+import { faqs } from "../data/faq";
+import { servicePages } from "../data/pages";
+
+function getStructuredData(page) {
+  const india = { "@type": "Country", name: "India" };
+  const punjab = { "@type": "AdministrativeArea", name: "Punjab", containedInPlace: india };
+  const serviceAreas = [
+    ...Object.values(siteConfig.serviceAreas).map(({ name }) => ({
+      "@type": "City",
+      name,
+      containedInPlace: punjab,
+    })),
+    ...(siteConfig.panIndia.enabled ? [india] : []),
+  ];
+  const business = {
+    "@type": "InsuranceAgency",
+    "@id": `${siteConfig.website}/#business`,
+    name: siteConfig.businessName,
+    url: siteConfig.website,
+    telephone: siteConfig.phoneLink,
+    image: `${siteConfig.website}/images/Sohal-Insurance-Hero-Logo.webp`,
+    logo: `${siteConfig.website}/images/Sohal-Insurance-Hero-Logo.webp`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Main GT Road",
+      addressLocality: "Hajipur",
+      addressRegion: "Punjab",
+      postalCode: "144221",
+      addressCountry: "IN",
+    },
+    founder: { "@type": "Person", name: siteConfig.ownerName },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: siteConfig.googleMaps.latitude,
+      longitude: siteConfig.googleMaps.longitude,
+    },
+    hasMap: siteConfig.googleMaps.url,
+    areaServed: serviceAreas,
+    ...(siteConfig.email ? { email: siteConfig.email } : {}),
+    sameAs: [siteConfig.googleMaps.url, siteConfig.socialLinks.instagram].filter(Boolean),
+    ...(siteConfig.businessHours ? {
+      openingHoursSpecification: [{
+        "@type": "OpeningHoursSpecification",
+        description: siteConfig.businessHours,
+      }],
+    } : {}),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Insurance and consultation enquiry categories",
+      itemListElement: servicePages.filter((service) => service.status !== "pending-verification").map((service) => ({
+        "@type": "OfferCatalog",
+        name: service.title,
+        url: `${siteConfig.website}${service.path}`,
+      })),
+    },
+  };
+  const pageData = {
+    "@type": "WebPage",
+    "@id": `${page.canonical}#webpage`,
+    url: page.canonical,
+    name: page.metaTitle || page.title,
+    description: page.metaDescription || page.description,
+    ...(page.lastReviewed ? { dateModified: page.lastReviewed } : {}),
+    isPartOf: { "@id": `${siteConfig.website}/#website` },
+    about: { "@id": `${siteConfig.website}/#business` },
+  };
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    ...(page.path !== "/" && servicePages.some((service) => service.path === page.path)
+      ? [{ name: "Services", path: "/services" }]
+      : []),
+    ...(page.path !== "/" ? [{ name: page.title, path: page.path }] : []),
+  ];
+  const graph = [
+    { "@type": "WebSite", "@id": `${siteConfig.website}/#website`, url: siteConfig.website, name: siteConfig.businessName },
+    business,
+    pageData,
+  ];
+
+  if (page.path !== "/") {
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: breadcrumbs.map(({ name, path }, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name,
+        item: `${siteConfig.website}${path === "/" ? "/" : path}`,
+      })),
+    });
+  }
+
+  if (
+    servicePages.some((service) => service.path === page.path)
+    || ["/areas-we-serve", "/pan-india-insurance-support"].includes(page.path)
+  ) {
+    graph.push({
+      "@type": "Service",
+      name: page.title,
+      description: page.metaDescription || page.description,
+      provider: { "@id": `${siteConfig.website}/#business` },
+      areaServed: serviceAreas,
+    });
+  }
+
+  if (page.path === "/faq") {
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: faqs.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    });
+  }
+  return { "@context": siteConfig.schemaUrl, "@graph": graph };
+}
+
+export default function SEO({ page }) {
+  useEffect(() => {
+    document.title = page.metaTitle || page.title;
+    const setMeta = (selector, attribute, value) => {
+      let element = document.head.querySelector(selector);
+      if (!element) {
+        element = document.createElement("meta");
+        document.head.append(element);
+      }
+      element.setAttribute(attribute, value);
+    };
+    const setLink = (rel, href) => {
+      let element = document.head.querySelector(`link[rel="${rel}"]`);
+      if (!element) {
+        element = document.createElement("link");
+        element.rel = rel;
+        document.head.append(element);
+      }
+      element.href = href;
+    };
+    setMeta('meta[name="description"]', "content", page.metaDescription || page.description);
+    setMeta('meta[name="robots"]', "content", page.robots);
+    setMeta('meta[property="og:title"]', "content", page.metaTitle || page.title);
+    setMeta('meta[property="og:description"]', "content", page.metaDescription || page.description);
+    setMeta('meta[property="og:url"]', "content", page.canonical);
+    setMeta('meta[property="og:image"]', "content", page.image);
+    setMeta('meta[property="og:image:alt"]', "content", "Sohal Insurance, Hajipur, Punjab");
+    setMeta('meta[name="twitter:title"]', "content", page.metaTitle || page.title);
+    setMeta('meta[name="twitter:description"]', "content", page.metaDescription || page.description);
+    setMeta('meta[name="twitter:image"]', "content", page.image);
+    setMeta('meta[name="twitter:image:alt"]', "content", "Sohal Insurance, Hajipur, Punjab");
+    setLink("canonical", page.canonical);
+    for (const [name, content] of Object.entries({
+      google: siteConfig.seo.googleVerification,
+      bing: siteConfig.seo.bingVerification,
+    })) {
+      const selector = `meta[name="${name}-site-verification"]`;
+      const element = document.head.querySelector(selector);
+      if (content) setMeta(selector, "content", content);
+      else element?.remove();
+    }
+  }, [page]);
+
+  const structuredData = JSON.stringify(getStructuredData(page)).replace(/</g, "\\u003c");
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />;
+}

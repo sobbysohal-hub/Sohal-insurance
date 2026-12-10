@@ -1,13 +1,13 @@
-import { siteConfig } from "../config/siteConfig";
+import { getWhatsAppUrl, siteConfig } from "../config/siteConfig";
 
 const sections = [
   {
     title: "1. Who we are",
-    content: <>Sohal Insurance, {siteConfig.address}. Phone: <a href={`tel:${siteConfig.phoneLink}`}>{siteConfig.phone}</a>, email: <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.</>,
+    content: <>{siteConfig.businessName}, {siteConfig.address}. Phone: <a href={`tel:${siteConfig.phoneLink}`}>+91 {siteConfig.phone}</a>, email: <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.</>,
   },
   {
     title: "2. What we collect",
-    content: "Through the enquiry form, we collect your full name, mobile number, email (optional), insurance category and message. We do not ask for Aadhaar, PAN, bank or card details, or health information through this website. Please do not share them in the form.",
+    content: <>Through the enquiry form, we collect your full name, mobile number, email (optional), insurance category and message. We do not ask for Aadhaar, PAN, bank or card details, or health information through this website. Please do not share them in the form. Documents and details you choose to share by WhatsApp or email when you ask us to help with a policy, for example vehicle registration, identity or existing policy copies. Please share only what is needed. For mutual funds, PAN and KYC are shared only through the official AMC or platform process.</>,
   },
   {
     title: "3. Why we use it",
@@ -19,7 +19,7 @@ const sections = [
   },
   {
     title: "5. Third parties",
-    content: "When you scroll to the map section, the map loads from Google. Google may receive your IP address and device information, under Google's own privacy policy. This website does not use cookies, analytics or advertising trackers.",
+    content: "When you scroll to the map section, the map loads from Google. Google may receive your IP address and device information, under Google's own privacy policy. If you tap Get Directions or View on Google Maps, Google's website opens and Google's own privacy policy applies there. This website does not use cookies, analytics or advertising trackers.",
   },
   {
     title: "6. Sharing",
@@ -31,11 +31,11 @@ const sections = [
   },
   {
     title: "8. Security",
-    content: "We use reasonable safeguards such as device lock, 2-step verification on our accounts, restricted access to enquiry chats, and deletion of old chats.",
+    content: "We use reasonable safeguards such as device lock, 2-step verification on our accounts, restricted access to enquiry chats, and deletion of old chats. We never ask for your OTP, PIN, CVV or passwords.",
   },
   {
     title: "9. Your rights",
-    content: "You may ask for a summary of the data we hold, ask us to correct or erase it, withdraw your consent at any time (as easily as you gave it: message “Withdraw consent” on WhatsApp or email us), nominate someone to exercise your rights if you die or cannot act, and make a complaint.",
+    content: <>You may ask for a summary of the data we hold, ask us to correct or erase it, withdraw your consent at any time (as easily as you gave it: message “Withdraw consent” on <a href={getWhatsAppUrl("Withdraw consent")} target="_blank" rel="noopener noreferrer">WhatsApp</a> or <a href={`mailto:${siteConfig.email}?subject=${encodeURIComponent("Withdraw consent")}`}>email us</a>), nominate someone to exercise your rights if you die or cannot act, and make a complaint.</>,
   },
   {
     title: "10. Grievance",
