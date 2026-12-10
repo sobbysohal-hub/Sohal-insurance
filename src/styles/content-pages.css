@@ -7,7 +7,8 @@
 .content-menu-toggle { display: none; }
 .content-main { flex: 1; }
 .content-breadcrumbs { padding-top: 32px; }
-.content-breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; color: var(--text); font-size: 14px; }
+.content-breadcrumbs ol { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; color: var(--text); font-size: 14px; }
+.content-breadcrumbs { -webkit-user-select: none; user-select: none; }
 .content-breadcrumbs li + li::before { content: "/"; margin-right: 10px; color: #82919a; }
 .content-breadcrumbs a { min-height: 44px; display: inline-flex; align-items: center; color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
 .content-hero { max-width: 860px; padding: 44px 0 42px; }

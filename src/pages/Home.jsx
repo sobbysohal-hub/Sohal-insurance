@@ -133,8 +133,7 @@ function Navbar() {
       <div className="topbar">
         <div className="container topbar-inner">
           <span><ShieldCheck size={15} /> {siteConfig.businessName}</span>
-          <span className="topbar-location-desktop"><MapPin size={15} /> <span>Hajipur, Talwara, Mukerian, Dasuya &amp; Pan India</span></span>
-          <span className="topbar-location-mobile"><MapPin size={15} /> <span>Hajipur &amp; Pan India</span></span>
+          <span className="topbar-message">JAI MATA DI</span>
           <a href={`tel:${siteConfig.phoneLink}`}><Phone size={15} /> +91 {siteConfig.phone}</a>
         </div>
       </div>

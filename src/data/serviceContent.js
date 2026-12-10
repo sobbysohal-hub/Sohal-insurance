@@ -230,17 +230,21 @@ function makeQuestions({ label, documentNote, renewalNote, lapseNote }) {
   return [
     {
       question: `What documents may an insurer request for ${label}?`,
-      answer: `${documentNote} Requirements depend on the provider and your circumstances.`,
+      answer: `${sentenceCase(documentNote)} Requirements depend on the provider and your circumstances.`,
     },
     {
       question: `How can I handle a ${label} renewal?`,
-      answer: `${renewalNote} Review the current policy wording and confirm dates with the provider.`,
+      answer: `${sentenceCase(renewalNote)} Review the current policy wording and confirm dates with the provider.`,
     },
     {
       question: `What should I do if my ${label} policy lapses?`,
-      answer: `${lapseNote} Confirm the policy status directly before relying on any cover.`,
+      answer: `${sentenceCase(lapseNote)} Confirm the policy status directly before relying on any cover.`,
     },
   ];
+}
+
+function sentenceCase(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 for (const [path, content] of Object.entries(serviceContent)) {

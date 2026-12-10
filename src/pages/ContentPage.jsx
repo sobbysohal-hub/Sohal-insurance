@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { ArrowRight, MapPin, Menu, MessageCircle, Phone, ShieldCheck, X } from "lucide-react";
 import BusinessFacts from "../components/BusinessFacts";
 import PrivacyNotice from "../components/PrivacyNotice";
 import { getWhatsAppUrl, siteConfig } from "../config/siteConfig";
@@ -26,9 +26,8 @@ function SiteHeader({ activePath }) {
     <>
       <div className="topbar">
         <div className="container topbar-inner">
-          <span>{siteConfig.businessName}</span>
-          <span className="topbar-location-desktop"><MapPin size={15} aria-hidden="true" /> <span>Hajipur, Talwara, Mukerian, Dasuya &amp; Pan India</span></span>
-          <span className="topbar-location-mobile"><MapPin size={15} aria-hidden="true" /> <span>Hajipur &amp; Pan India</span></span>
+          <span><ShieldCheck size={15} aria-hidden="true" /> {siteConfig.businessName}</span>
+          <span className="topbar-message">JAI MATA DI</span>
           <a href={`tel:${siteConfig.phoneLink}`}><Phone size={15} aria-hidden="true" /> +91 {siteConfig.phone}</a>
         </div>
       </div>
