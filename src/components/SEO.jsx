@@ -51,10 +51,21 @@ function getStructuredData(page) {
     ...(siteConfig.email ? { email: siteConfig.email } : {}),
     sameAs: [siteConfig.googleMaps.url, siteConfig.socialLinks.instagram].filter(Boolean),
     ...(siteConfig.businessHours ? {
-      openingHoursSpecification: [{
-        "@type": "OpeningHoursSpecification",
-        description: siteConfig.businessHours,
-      }],
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [
+            "https://schema.org/Monday",
+            "https://schema.org/Tuesday",
+            "https://schema.org/Wednesday",
+            "https://schema.org/Thursday",
+            "https://schema.org/Friday",
+            "https://schema.org/Saturday",
+          ],
+          opens: "09:00",
+          closes: "18:00",
+        },
+      ],
     } : {}),
     hasOfferCatalog: {
       "@type": "OfferCatalog",

@@ -138,7 +138,6 @@
 .process-grid.revealed .process-step p { animation: processTextRise .7s cubic-bezier(.22, 1, .36, 1) calc(var(--d, 0ms) + 300ms) backwards; }
 .stats-grid .stat-item:nth-child(even) { transition-delay: .08s; }
 .stats-grid .stat-item:nth-child(3n) { transition-delay: .16s; }
-.faq-item.reveal { transition-delay: var(--reveal-delay, 0ms); }
 .gallery-card.revealed:hover,
 .testimonial-card.revealed:hover { transform: translateY(-4px); }
 .process-grid.revealed .process-step:hover .step-number-hover { transform: translateY(-4px) scale(1.05); }

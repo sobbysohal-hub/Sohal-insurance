@@ -283,11 +283,18 @@ button { cursor: pointer; }
 .process-step h3 { font-family: var(--heading); font-size: 16px; }
 .process-step p { max-width: 210px; margin: 8px auto 0; color: var(--text); font-size: 14px; line-height: 1.6; }
 
-.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.gallery-card { height: 260px; overflow: hidden; padding: 0; border: 0; border-radius: 12px; background: var(--light); transition: transform .25s ease, box-shadow .25s ease; }
+.gallery-carousel { overflow: hidden; }
+.gallery-track { display: flex; width: max-content; animation: gallery-scroll 42s linear infinite; }
+.gallery-group { display: flex; gap: 14px; width: max-content; padding-right: 14px; }
+.gallery-carousel:hover .gallery-track,
+.gallery-carousel:focus-within .gallery-track { animation-play-state: paused; }
+.gallery-card { flex: 0 0 320px; height: 260px; overflow: hidden; padding: 0; border: 0; border-radius: 12px; background: var(--light); transition: transform .25s ease, box-shadow .25s ease; }
 .gallery-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .gallery-card img { width: 100%; height: 100%; object-fit: cover; transition: .4s; }
+.gallery-card--contain img { object-fit: contain; }
 .gallery-card:hover img { transform: scale(1.06); }
+.gallery-card--contain:hover img { transform: none; }
+@keyframes gallery-scroll { to { transform: translateX(-50%); } }
 .gallery-placeholder { min-height: 240px; border: 1px dashed #bdd7d4; border-radius: 14px; display: grid; place-items: center; align-content: center; gap: 12px; color: var(--text); background: var(--light); }
 .placeholder-image { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; color: var(--royal); background: white; }
 .lightbox { grid-template-columns: 60px minmax(0, 900px) 60px; gap: 16px; }
@@ -476,7 +483,7 @@ button { cursor: pointer; }
   .rto-inner .btn { grid-column: 2; justify-self: start; }
   .process-grid { grid-template-columns: 1fr 1fr; gap: 30px 0; }
   .process-grid::before { display: none; }
-  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-card { flex-basis: 280px; }
   .faq-layout { grid-template-columns: 1fr; gap: 25px; }
   .contact-grid { grid-template-columns: 1fr; }
   .contact-section .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -532,7 +539,7 @@ button { cursor: pointer; }
   .rto-inner { grid-template-columns: 1fr; text-align: center; justify-items: center; }
   .rto-inner .btn { grid-column: 1; justify-self: center; }
   .process-grid { grid-template-columns: 1fr; }
-  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-card { flex-basis: 84vw; }
   .gallery-card { height: 300px; }
   .lightbox { grid-template-columns: 42px 1fr 42px; gap: 5px; padding: 10px; }
   .lightbox-nav { width: 44px; height: 44px; }
@@ -610,4 +617,7 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .floating-actions { transition: none; }
+  .gallery-carousel { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .gallery-track { animation: none; }
+  .gallery-group { scroll-snap-align: start; }
 }

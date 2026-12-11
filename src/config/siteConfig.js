@@ -36,7 +36,7 @@ export const siteConfig = {
   amfi: {
     arn: "ARN-XXXXX",
   },
-  businessHours: "",
+  businessHours: "Monday to Saturday, 9 AM to 6 PM; Sunday closed",
   ownerName: "Sajan Sohal",
   ownerPhoto: "/images/owner/owner-photo.jpg",
   ownerBio: "",

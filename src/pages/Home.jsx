@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight, Briefcase, CarFront, Check, ChevronLeft,
   ChevronRight, ExternalLink, FileCheck, HeartPulse, House, Mail, MapPin,
@@ -24,6 +24,15 @@ const navItems = [
 const currentYear = new Date().getFullYear();
 const consentedClients = clients.filter((item) => item.consent === true);
 const consentedTestimonials = testimonials.filter((item) => item.consent === true);
+const awardPhotos = [
+  { src: "/images/awards/03_office_interior.jpg", alt: "Interior of the Sohal Insurance office", fit: "cover" },
+  { src: "/images/awards/01_award_wall.jpg", alt: "Awards displayed on a wall", fit: "contain" },
+  { src: "/images/awards/02_tata_aig_trophies.jpg", alt: "Tata AIG trophies", fit: "contain" },
+  { src: "/images/awards/06_star_digit_awards.jpg", alt: "Star and Digit awards", fit: "contain" },
+  { src: "/images/awards/07_star_health_certificate.jpg", alt: "Star Health certificate", fit: "contain" },
+  { src: "/images/awards/05_tata_aig_certificate.jpg", alt: "Tata AIG certificate", fit: "contain" },
+  { src: "/images/awards/04_nj_wealth_certificate.jpg", alt: "NJ Wealth certificate", fit: "contain" },
+];
 
 function WhatsAppLink({ message, className = "", children, title, ariaLabel }) {
   const url = getWhatsAppUrl(message || "Hello Sohal Insurance, I would like to discuss an enquiry.");
@@ -495,9 +504,15 @@ function Process() {
 
 function Gallery() {
   const [active, setActive] = useState(null);
+  const [unavailablePhotos, setUnavailablePhotos] = useState([]);
   const lightboxRef = useRef(null);
   const closeButtonRef = useRef(null);
-  const isOpen = active !== null;
+  const galleryItems = useMemo(() => [
+    ...awardPhotos.filter((item) => !unavailablePhotos.includes(item.src)),
+    ...consentedClients,
+  ], [unavailablePhotos]);
+  const activeIndex = galleryItems.findIndex((item) => item.src === active);
+  const isOpen = activeIndex !== -1;
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -510,11 +525,17 @@ function Gallery() {
         return;
       }
       if (event.key === "ArrowRight") {
-        setActive((index) => (index + 1) % consentedClients.length);
+        setActive((current) => {
+          const index = galleryItems.findIndex((item) => item.src === current);
+          return galleryItems[(index + 1) % galleryItems.length].src;
+        });
         return;
       }
       if (event.key === "ArrowLeft") {
-        setActive((index) => (index - 1 + consentedClients.length) % consentedClients.length);
+        setActive((current) => {
+          const index = galleryItems.findIndex((item) => item.src === current);
+          return galleryItems[(index - 1 + galleryItems.length) % galleryItems.length].src;
+        });
         return;
       }
       if (event.key !== "Tab") return;
@@ -543,7 +564,12 @@ function Gallery() {
       document.body.classList.remove("modal-open");
       if (previousFocus instanceof HTMLElement) previousFocus.focus();
     };
-  }, [isOpen]);
+  }, [galleryItems, isOpen]);
+
+  const handlePhotoError = (src) => {
+    setUnavailablePhotos((current) => current.includes(src) ? current : [...current, src]);
+  };
+
   return (
     <section className="section gallery-section" id="gallery">
       <div className="container">
@@ -551,27 +577,48 @@ function Gallery() {
           <div className="eyebrow navy">Our Moments</div>
           <h2>Customer Moments &amp; Service Gallery</h2>
         </div>
-        {consentedClients.length ? (
-          <div className="gallery-grid">
-            {consentedClients.map((item, index) => (
-              <button type="button" className="gallery-card reveal reveal-from-scale" key={item.src} onClick={() => setActive(index)}>
-                <img loading="lazy" src={item.src} alt={item.alt} width={800} height={600} />
-              </button>
-            ))}
+        {galleryItems.length ? (
+          <div className="gallery-carousel" role="region" aria-label="Sohal Insurance gallery">
+            <div className="gallery-track">
+              {[false, true].map((isClone) => (
+                <div className="gallery-group" key={isClone ? "clone" : "original"} aria-hidden={isClone || undefined}>
+                  {galleryItems.map((item, index) => (
+                    <button
+                      type="button"
+                      className={`gallery-card gallery-card--${item.fit || "cover"} reveal reveal-from-scale`}
+                      key={`${item.src}-${index}`}
+                      tabIndex={isClone ? -1 : undefined}
+                      aria-label={isClone ? undefined : `Open image: ${item.alt}`}
+                      onClick={isClone ? undefined : () => setActive(item.src)}
+                    >
+                      <img
+                        loading="lazy"
+                        decoding="async"
+                        src={item.src}
+                        alt={isClone ? "" : item.alt}
+                        width={800}
+                        height={600}
+                        onError={() => handlePhotoError(item.src)}
+                      />
+                    </button>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         ) : (
-          <div className="gallery-placeholder reveal reveal-from-scale">
+          <div className="gallery-placeholder reveal reveal-from-scale revealed">
             <div className="placeholder-image"><Users /></div>
             <p>Customer photographs will appear here with permission.</p>
           </div>
         )}
       </div>
-      {active !== null && (
+      {isOpen && (
         <div ref={lightboxRef} className="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image" tabIndex={-1}>
           <button ref={closeButtonRef} type="button" className="modal-close" aria-label="Close" onClick={() => setActive(null)}><X /></button>
-          <button type="button" className="lightbox-nav prev" aria-label="Previous image" onClick={() => setActive((active - 1 + consentedClients.length) % consentedClients.length)}><ChevronLeft /></button>
-          <img src={consentedClients[active].src} alt={consentedClients[active].alt} width={800} height={600} />
-          <button type="button" className="lightbox-nav next" aria-label="Next image" onClick={() => setActive((active + 1) % consentedClients.length)}><ChevronRight /></button>
+          <button type="button" className="lightbox-nav prev" aria-label="Previous image" onClick={() => setActive(galleryItems[(activeIndex - 1 + galleryItems.length) % galleryItems.length].src)}><ChevronLeft /></button>
+          <img src={galleryItems[activeIndex].src} alt={galleryItems[activeIndex].alt} width={800} height={600} />
+          <button type="button" className="lightbox-nav next" aria-label="Next image" onClick={() => setActive(galleryItems[(activeIndex + 1) % galleryItems.length].src)}><ChevronRight /></button>
         </div>
       )}
     </section>
@@ -605,7 +652,7 @@ function Testimonials() {
 }
 
 function FAQ() {
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState(faqs[0]);
   return (
     <section className="section faq-section" id="faq">
       <div className="container faq-layout">
@@ -617,11 +664,10 @@ function FAQ() {
         <div className="accordion reveal reveal-from-right">
           {faqs.map((item, index) => (
             <div
-              className={`faq-item reveal reveal-from-bottom ${open === index ? "open" : ""}`}
+              className={`faq-item ${open === item ? "open" : ""}`}
               key={item.question}
-              style={{ "--reveal-delay": `${Math.min(index, 5) * 55}ms` }}
             >
-              <button type="button" aria-expanded={open === index} aria-controls={`faq-answer-${index}`} onClick={() => setOpen(open === index ? -1 : index)}>
+              <button type="button" aria-expanded={open === item} aria-controls={`faq-answer-${index}`} onClick={() => setOpen(open === item ? null : item)}>
                 <span>{item.question}</span><ChevronRight />
               </button>
               <div className="faq-answer" id={`faq-answer-${index}`}>
