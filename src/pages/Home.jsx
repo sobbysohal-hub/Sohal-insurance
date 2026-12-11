@@ -149,7 +149,7 @@ function Navbar() {
       <header className={`navbar ${scrolled ? "scrolled" : ""}`}>
         <div className="container nav-inner">
           <a className="brand" href="#home" onClick={closeMenu} aria-label="Sohal Insurance home">
-            <img className="brand-logo" src="/images/Sohal-Insurance-Hero-Logo.webp" alt="" aria-hidden="true" width={800} height={800} />
+            <img className="brand-logo" src="/images/Sohal-Insurance-Hero-Logo.webp" alt="Sohal Insurance logo" aria-hidden="true" width={800} height={800} />
             <span>SOHAL <strong>INSURANCE</strong></span>
           </a>
           <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="primary-navigation" aria-label="Toggle navigation" onClick={() => setOpen(!open)}>
@@ -179,7 +179,7 @@ function Hero() {
           <div className="eyebrow"><Sparkles size={15} /> Insurance guidance for every need</div>
           <h1><span className="hero-heading-line">Insurance Enquiries</span><span className="hero-heading-line hero-heading-highlight">Clear Local Guidance.</span></h1>
           <p className="hero-description">Sohal Insurance is an insurance consultancy in Hajipur, Punjab, for vehicle, health, life, property and business enquiries. Insurers determine available products, eligibility and policy terms.</p>
-          <div className="experience-badge"><CarFront size={22} /><div><strong><CountUp value={siteConfig.experience.vehicleInsurance} duration={2200} /></strong><span>of vehicle insurance experience</span></div></div>
+          <div className="experience-badge"><CarFront size={22} /><div><strong>Over 15 Years of Experience in the Insurance Industry.</strong></div></div>
           <div className="hero-actions">
             <a className="btn btn-gold" href="#providers">Explore Our Partners <ArrowRight size={18} /></a>
             <WhatsAppLink className="btn btn-glass-whatsapp" message="Hello Sohal Insurance, I would like to discuss my insurance needs."><MessageCircle size={18} /> WhatsApp Us</WhatsAppLink>
@@ -614,10 +614,18 @@ function Gallery() {
         )}
       </div>
       {isOpen && (
-        <div ref={lightboxRef} className="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image" tabIndex={-1}>
+        <div
+          ref={lightboxRef}
+          className="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Gallery image"
+          tabIndex={-1}
+          onMouseDown={(event) => event.target === event.currentTarget && setActive(null)}
+        >
           <button ref={closeButtonRef} type="button" className="modal-close" aria-label="Close" onClick={() => setActive(null)}><X /></button>
           <button type="button" className="lightbox-nav prev" aria-label="Previous image" onClick={() => setActive(galleryItems[(activeIndex - 1 + galleryItems.length) % galleryItems.length].src)}><ChevronLeft /></button>
-          <img src={galleryItems[activeIndex].src} alt={galleryItems[activeIndex].alt} width={800} height={600} />
+          <img key={galleryItems[activeIndex].src} src={galleryItems[activeIndex].src} alt={galleryItems[activeIndex].alt} width={800} height={600} />
           <button type="button" className="lightbox-nav next" aria-label="Next image" onClick={() => setActive(galleryItems[(activeIndex + 1) % galleryItems.length].src)}><ChevronRight /></button>
         </div>
       )}
@@ -671,7 +679,7 @@ function FAQ() {
                 <span>{item.question}</span><ChevronRight />
               </button>
               <div className="faq-answer" id={`faq-answer-${index}`}>
-                <p>{item.answer}</p>
+                <div className="faq-answer-inner"><p>{item.answer}</p></div>
               </div>
             </div>
           ))}
@@ -801,7 +809,7 @@ function Contact() {
         <div className="contact-grid">
           <div className="contact-details reveal reveal-from-left">
             <div className="contact-brand">
-              <img className="contact-brand-logo" src="/images/Sohal-Insurance-Hero-Logo.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width={800} height={800} />
+              <img className="contact-brand-logo" src="/images/Sohal-Insurance-Hero-Logo.webp" alt="Sohal Insurance logo" aria-hidden="true" loading="lazy" decoding="async" width={800} height={800} />
               <h3>{siteConfig.businessName}</h3>
             </div>
             <div className="contact-detail"><MapPin /><div><span>Address</span><p>{siteConfig.address}</p></div></div>
