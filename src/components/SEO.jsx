@@ -3,6 +3,34 @@ import { siteConfig } from "../config/siteConfig";
 import { faqs } from "../data/faq";
 import { servicePages } from "../data/pages";
 
+function getPageKeywords(page) {
+  const servicePage = servicePages.find((service) => service.path === page.path);
+  const localPages = ["/", "/about", "/contact", "/services", "/areas-we-serve", "/faq"];
+  if (!page.indexable || (!servicePage && !localPages.includes(page.path))) return undefined;
+
+  const nearbyAreas = siteConfig.areasServed.filter((area) => area !== "Hajipur");
+  const keywords = [
+    "insurance consultant in Hajipur",
+    "insurance advisor in Hajipur",
+    "insurance consultant near Hajipur",
+    ...nearbyAreas.map((area) => `insurance enquiry support in ${area}`),
+  ];
+
+  if (["/", "/about", "/contact", "/faq"].includes(page.path)) {
+    keywords.push("insurance consultant near me");
+  }
+  if (servicePage) {
+    const serviceName = servicePage.title.toLowerCase();
+    keywords.push(
+      `${serviceName} guidance in Hajipur`,
+      `${serviceName} consultation near me`,
+      ...nearbyAreas.map((area) => `${serviceName} enquiries from ${area}`),
+    );
+  }
+
+  return [...new Set(keywords)];
+}
+
 function getStructuredData(page) {
   const india = { "@type": "Country", name: "India" };
   const punjab = { "@type": "AdministrativeArea", name: "Punjab", containedInPlace: india };
@@ -77,12 +105,14 @@ function getStructuredData(page) {
       })),
     },
   };
+  const pageKeywords = getPageKeywords(page);
   const pageData = {
     "@type": page.path === "/contact" ? "ContactPage" : page.path === "/about" ? "AboutPage" : "WebPage",
     "@id": `${page.canonical}#webpage`,
     url: page.canonical,
     name: page.metaTitle || page.title,
     description: page.metaDescription || page.description,
+    ...(pageKeywords ? { keywords: pageKeywords } : {}),
     ...(page.lastReviewed ? { dateModified: page.lastReviewed } : {}),
     isPartOf: { "@id": `${siteConfig.website}/#website` },
     about: { "@id": `${siteConfig.website}/#business` },

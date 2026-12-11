@@ -76,7 +76,6 @@ try {
     vite.ssrLoadModule("/src/data/pages.js"),
     vite.ssrLoadModule("/src/config/siteConfig.js"),
   ]);
-  const buildDate = sitePages.find((page) => page.lastReviewed)?.lastReviewed || new Date().toISOString().slice(0, 10);
   let template = await readFile(path.join(outputDirectory, "index.html"), "utf8");
   const assets = await readdir(path.join(outputDirectory, "assets"));
   const fontFiles = ["inter-latin-wght-normal", "manrope-latin-wght-normal"].map((prefix) => (
@@ -109,7 +108,7 @@ try {
 
   const sitemapEntries = sitePages
     .filter((page) => page.indexable)
-    .map((page) => `  <url><loc>${escapeXml(page.canonical)}</loc><lastmod>${page.lastReviewed || buildDate}</lastmod></url>`)
+    .map((page) => `  <url><loc>${escapeXml(page.canonical)}</loc></url>`)
     .join("\n");
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -126,7 +125,7 @@ try {
   const llms = [
     `# ${siteConfig.businessName}`,
     "",
-    `> ${siteConfig.businessName} is based at ${siteConfig.address}. ${siteConfig.ownerName} provides consultancy and facilitation; insurers determine products, eligibility, terms, premiums and claims.`,
+    `> ${siteConfig.businessName} is based at ${siteConfig.address}. Office hours: ${siteConfig.businessHours}. Local service areas: ${siteConfig.areasServed.join(", ")}. ${siteConfig.ownerName} provides consultancy and facilitation; insurers determine products, eligibility, terms, premiums and claims.`,
     "",
     "## Key pages",
     ...sitePages.filter((page) => page.indexable).map((page) => `- [${page.title}](${page.canonical})`),

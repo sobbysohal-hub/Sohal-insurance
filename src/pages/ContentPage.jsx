@@ -96,12 +96,12 @@ function LocalSupportDirectory() {
 
 function FrequentlyAskedQuestions() {
   return (
-    <div className="content-faq-list" itemScope itemType={`${siteConfig.schemaUrl}/FAQPage`}>
+    <div className="content-faq-list">
       {faqs.map(({ question, answer }, index) => (
-        <details className="reveal reveal-from-bottom" style={{ "--reveal-delay": `${Math.min(index, 5) * 55}ms` }} key={question} itemScope itemProp="mainEntity" itemType={`${siteConfig.schemaUrl}/Question`}>
-          <summary itemProp="name">{question}</summary>
-          <div itemScope itemProp="acceptedAnswer" itemType={`${siteConfig.schemaUrl}/Answer`}>
-            <p itemProp="text">{answer}</p>
+        <details className="reveal reveal-from-bottom" style={{ "--reveal-delay": `${Math.min(index, 5) * 55}ms` }} key={question}>
+          <summary>{question}</summary>
+          <div>
+            <p>{answer}</p>
           </div>
         </details>
       ))}

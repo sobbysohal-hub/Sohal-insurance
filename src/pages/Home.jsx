@@ -25,14 +25,23 @@ const currentYear = new Date().getFullYear();
 const consentedClients = clients.filter((item) => item.consent === true);
 const consentedTestimonials = testimonials.filter((item) => item.consent === true);
 const awardPhotos = [
-  { src: "/images/awards/03_office_interior.jpg", alt: "Interior of the Sohal Insurance office", fit: "cover" },
-  { src: "/images/awards/01_award_wall.jpg", alt: "Awards displayed on a wall", fit: "contain" },
-  { src: "/images/awards/02_tata_aig_trophies.jpg", alt: "Tata AIG trophies", fit: "contain" },
-  { src: "/images/awards/06_star_digit_awards.jpg", alt: "Star and Digit awards", fit: "contain" },
-  { src: "/images/awards/07_star_health_certificate.jpg", alt: "Star Health certificate", fit: "contain" },
-  { src: "/images/awards/05_tata_aig_certificate.jpg", alt: "Tata AIG certificate", fit: "contain" },
-  { src: "/images/awards/04_nj_wealth_certificate.jpg", alt: "NJ Wealth certificate", fit: "contain" },
-];
+  { base: "03_office_interior", fullWidth: 1250, alt: "Interior of the Sohal Insurance office", fit: "cover" },
+  { base: "01_award_wall", fullWidth: 1575, alt: "Awards displayed on a wall", fit: "contain" },
+  { base: "02_tata_aig_trophies", fullWidth: 1400, alt: "Tata AIG trophies", fit: "contain" },
+  { base: "06_star_digit_awards", fullWidth: 1520, alt: "Star and Digit awards", fit: "contain" },
+  { base: "07_star_health_certificate", fullWidth: 1533, alt: "Star Health certificate", fit: "contain" },
+  { base: "05_tata_aig_certificate", fullWidth: 1600, alt: "Tata AIG certificate", fit: "contain" },
+  { base: "04_nj_wealth_certificate", fullWidth: 1274, alt: "NJ Wealth certificate", fit: "contain" },
+].map(({ base, fullWidth, ...photo }) => {
+  const image = (width) => `/images/awards/${base}-${width}-v1.webp`;
+  return {
+    ...photo,
+    src: image(480),
+    srcSet: [480, 800, fullWidth].map((width) => `${image(width)} ${width}w`).join(", "),
+    sizes: "(max-width: 640px) 84vw, (max-width: 1024px) 300px, 320px",
+    lightboxSrc: image(fullWidth),
+  };
+});
 
 function WhatsAppLink({ message, className = "", children, title, ariaLabel }) {
   const url = getWhatsAppUrl(message || "Hello Sohal Insurance, I would like to discuss an enquiry.");
@@ -595,6 +604,8 @@ function Gallery() {
                         loading="lazy"
                         decoding="async"
                         src={item.src}
+                        srcSet={item.srcSet}
+                        sizes={item.sizes}
                         alt={isClone ? "" : item.alt}
                         width={800}
                         height={600}
@@ -625,7 +636,7 @@ function Gallery() {
         >
           <button ref={closeButtonRef} type="button" className="modal-close" aria-label="Close" onClick={() => setActive(null)}><X /></button>
           <button type="button" className="lightbox-nav prev" aria-label="Previous image" onClick={() => setActive(galleryItems[(activeIndex - 1 + galleryItems.length) % galleryItems.length].src)}><ChevronLeft /></button>
-          <img key={galleryItems[activeIndex].src} src={galleryItems[activeIndex].src} alt={galleryItems[activeIndex].alt} width={800} height={600} />
+          <img key={galleryItems[activeIndex].src} src={galleryItems[activeIndex].lightboxSrc || galleryItems[activeIndex].src} alt={galleryItems[activeIndex].alt} width={800} height={600} />
           <button type="button" className="lightbox-nav next" aria-label="Next image" onClick={() => setActive(galleryItems[(activeIndex + 1) % galleryItems.length].src)}><ChevronRight /></button>
         </div>
       )}
