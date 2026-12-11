@@ -287,7 +287,7 @@ button { cursor: pointer; }
 .gallery-track { display: flex; width: max-content; animation: gallery-scroll 42s linear infinite; }
 .gallery-group { display: flex; gap: 14px; width: max-content; padding-right: 14px; }
 .gallery-carousel:hover .gallery-track,
-.gallery-carousel:focus-within .gallery-track { animation-play-state: paused; }
+.gallery-carousel:has(.gallery-card:focus-visible) .gallery-track { animation-play-state: paused; }
 .gallery-card { flex: 0 0 320px; height: 260px; overflow: hidden; padding: 0; border: 0; border-radius: 12px; background: var(--light); transition: transform .25s ease, box-shadow .25s ease; }
 .gallery-card:focus-visible { outline: 3px solid var(--royal); outline-offset: 4px; }
 .gallery-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
