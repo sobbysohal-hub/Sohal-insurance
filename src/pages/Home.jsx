@@ -186,7 +186,7 @@ function Hero() {
       <div className="container hero-grid">
         <div className="hero-copy">
           <div className="eyebrow"><Sparkles size={15} /> Insurance guidance for every need</div>
-          <h1><span className="hero-heading-line">Insurance Enquiries</span><span className="hero-heading-line hero-heading-highlight">Clear Local Guidance.</span></h1>
+          <h1><span className="hero-heading-line">Insurance Consultant in Hajipur</span><span className="hero-heading-line hero-heading-highlight">Clear Local Guidance.</span></h1>
           <p className="hero-description">Sohal Insurance is an insurance consultancy in Hajipur, Punjab, for vehicle, health, life, property and business enquiries. Insurers determine available products, eligibility and policy terms.</p>
           <div className="experience-badge"><CarFront size={22} /><div><strong>Over 15 Years of Experience in the Insurance Industry.</strong></div></div>
           <div className="hero-actions">
@@ -337,7 +337,7 @@ function Partners() {
         <div className="section-heading reveal reveal-from-bottom">
           <div className="eyebrow navy">Insurance &amp; Investments</div>
           <h2>Provider Brands</h2>
-          <p>These are provider brands shown in the existing website. Confirm current products and any required authorisation before proceeding.</p>
+          <p>Sohal Insurance helps with enquiries for these insurers. Confirm current products and any required authorisation before proceeding.</p>
         </div>
         {partnerGroups.map((group, groupIndex) => (
           <div
@@ -590,7 +590,7 @@ function Gallery() {
           <div className="gallery-carousel" role="region" aria-label="Sohal Insurance gallery">
             <div className="gallery-track">
               {[false, true].map((isClone) => (
-                <div className="gallery-group" key={isClone ? "clone" : "original"} aria-hidden={isClone || undefined}>
+                <div className="gallery-group" key={isClone ? "clone" : "original"} aria-hidden={isClone ? "true" : undefined}>
                   {galleryItems.map((item, index) => (
                     <button
                       type="button"
@@ -861,7 +861,7 @@ function Footer() {
             </span>
           </div>
         </div>
-        <div className="reveal reveal-from-bottom"><h3>Quick Links</h3><a href="#home">Home</a><a href="/about">About</a><a href="/services">All services</a><a href="/areas-we-serve">Areas we serve</a><a href="/pan-india-insurance-support">Pan India support</a><a href="#providers">Providers</a><a href="/faq">FAQ</a><a href="/blog">Guides</a><a href="/contact">Contact</a><a href="#privacy">Privacy Notice</a></div>
+        <div className="reveal reveal-from-bottom"><h3>Quick Links</h3><a href="#home">Home</a><a href="/about">About</a><a href="/services">All services</a><a href="/areas-we-serve">Areas we serve</a><a href="/pan-india-insurance-support">Pan India support</a><a href="#providers">Providers</a><a href="/faq">FAQ</a><a href="/blog">Guides</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Notice</a></div>
         <div className="reveal reveal-from-bottom"><h3>Insurance Services</h3><a href="/car-insurance">Car Insurance</a><a href="/health-insurance">Health Insurance</a><a href="/life-insurance">Life Insurance</a><a href="/pet-insurance">Pet Insurance</a><a href="/cattle-insurance">Cattle Insurance</a><a href="/rto-consultation">RTO Consultation</a></div>
         <div className="reveal reveal-from-bottom"><h3>Contact</h3><p>{siteConfig.address}</p><a href={`tel:${siteConfig.phoneLink}`}>Mobile: +91 {siteConfig.phone}</a><WhatsAppLink message="Hello Sohal Insurance, I would like insurance assistance.">WhatsApp: +91 {siteConfig.phone}</WhatsAppLink></div>
       </div>

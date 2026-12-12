@@ -108,7 +108,12 @@ try {
 
   const sitemapEntries = sitePages
     .filter((page) => page.indexable)
-    .map((page) => `  <url><loc>${escapeXml(page.canonical)}</loc></url>`)
+    .map((page) => [
+      "  <url>",
+      `    <loc>${escapeXml(page.canonical)}</loc>`,
+      ...(page.lastReviewed ? [`    <lastmod>${escapeXml(page.lastReviewed)}</lastmod>`] : []),
+      "  </url>",
+    ].join("\n"))
     .join("\n");
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -117,6 +122,7 @@ try {
     "</urlset>",
     "",
   ].join("\n");
+  await writeFile(path.join(root, "public", "sitemap.xml"), sitemap);
   await writeFile(path.join(outputDirectory, "sitemap.xml"), sitemap);
   const robots = (await readFile(path.join(root, "public", "robots.txt"), "utf8"))
     .replace(/^\s*Sitemap:.*(?:\r?\n)?/gim, "")

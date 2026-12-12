@@ -284,6 +284,7 @@ const corePages = [
   {
     path: "/privacy-policy",
     title: "Privacy Policy",
+    metaTitle: "Privacy Policy | Sohal Insurance",
     description: "Read how Sohal Insurance handles website enquiries, WhatsApp links and personal information.",
     intro: "This privacy notice explains what information the Sohal Insurance website enquiry flow uses and how you can contact us about it.",
     sections: [
@@ -296,6 +297,7 @@ const corePages = [
   {
     path: "/terms-and-conditions",
     title: "Terms and Conditions",
+    metaTitle: "Terms and Conditions | Sohal Insurance",
     description: "Terms for using Sohal Insurance website content and making insurance enquiries.",
     intro: "These terms apply to use of the Sohal Insurance website and its enquiry features.",
     sections: [

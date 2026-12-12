@@ -58,7 +58,7 @@ function getStructuredData(page) {
       contactType: "customer support",
     },
     knowsAbout: listedServices.map((service) => service.title),
-    image: `${siteConfig.website}/images/Sohal-Insurance-Hero-Logo.webp`,
+    image: `${siteConfig.website}/images/awards/03_office_interior-800-v1.webp`,
     logo: `${siteConfig.website}/images/Sohal-Insurance-Hero-Logo.webp`,
     address: {
       "@type": "PostalAddress",
@@ -77,7 +77,12 @@ function getStructuredData(page) {
     hasMap: siteConfig.googleMaps.url,
     areaServed: serviceAreas,
     ...(siteConfig.email ? { email: siteConfig.email } : {}),
-    sameAs: [siteConfig.googleMaps.url, siteConfig.socialLinks.instagram].filter(Boolean),
+    sameAs: [
+      siteConfig.googleMaps.url,
+      siteConfig.socialLinks.instagram,
+      siteConfig.socialLinks.facebook,
+      siteConfig.socialLinks.youtube,
+    ].filter(Boolean),
     ...(siteConfig.businessHours ? {
       openingHoursSpecification: [
         {
