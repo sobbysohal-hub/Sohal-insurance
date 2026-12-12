@@ -2,6 +2,12 @@ import { useEffect } from "react";
 import { siteConfig } from "../config/siteConfig";
 import { faqs } from "../data/faq";
 import { servicePages } from "../data/pages";
+import {
+  highIntentKeywords,
+  locationPrimaryKeywords,
+  longTailKeywords,
+  serviceKeywords,
+} from "../data/keywordDatabase";
 
 function getPageKeywords(page) {
   const servicePage = servicePages.find((service) => service.path === page.path);
@@ -14,10 +20,15 @@ function getPageKeywords(page) {
     "insurance advisor in Hajipur",
     "insurance consultant near Hajipur",
     ...nearbyAreas.map((area) => `insurance enquiry support in ${area}`),
+    ...highIntentKeywords,
   ];
 
   if (["/", "/about", "/contact", "/faq"].includes(page.path)) {
     keywords.push("insurance consultant near me");
+    keywords.push(...locationPrimaryKeywords, ...longTailKeywords);
+  }
+  if (["/services", "/areas-we-serve", "/partners"].includes(page.path)) {
+    keywords.push(...locationPrimaryKeywords, ...serviceKeywords);
   }
   if (servicePage) {
     const serviceName = servicePage.title.toLowerCase();
@@ -26,6 +37,16 @@ function getPageKeywords(page) {
       `${serviceName} consultation near me`,
       ...nearbyAreas.map((area) => `${serviceName} enquiries from ${area}`),
     );
+    const routeLocationTerms = locationPrimaryKeywords.filter((keyword) => (
+      serviceName.includes("health") ? keyword.includes("health insurance")
+        : serviceName.includes("life") ? keyword.includes("life insurance")
+          : serviceName.includes("vehicle") || serviceName.includes("car") || serviceName.includes("bike")
+            ? /(?:car|bike|motor|vehicle) insurance/.test(keyword)
+            : serviceName.includes("renewal") ? keyword.includes("insurance renewal")
+              : serviceName.includes("general") ? keyword.includes("general insurance")
+                : true
+    ));
+    keywords.push(...routeLocationTerms, ...longTailKeywords, ...serviceKeywords);
   }
 
   return [...new Set(keywords)];

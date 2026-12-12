@@ -143,6 +143,7 @@ try {
     `- Address: ${siteConfig.address}`,
     "",
   ].join("\n");
+  await writeFile(path.join(root, "public", "llms.txt"), llms);
   await writeFile(path.join(outputDirectory, "llms.txt"), llms);
   console.log(`Prerendered ${renderedPages.size} routes and ${sitePages.filter((page) => page.indexable).length} sitemap URLs.`);
 } finally {
