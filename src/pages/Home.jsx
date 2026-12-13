@@ -526,6 +526,7 @@ function Gallery() {
   useEffect(() => {
     if (!isOpen) return undefined;
     const previousFocus = document.activeElement;
+    document.documentElement.classList.add("modal-open");
     document.body.classList.add("modal-open");
     closeButtonRef.current?.focus();
     const onKeyDown = (event) => {
@@ -570,6 +571,7 @@ function Gallery() {
     document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
+      document.documentElement.classList.remove("modal-open");
       document.body.classList.remove("modal-open");
       if (previousFocus instanceof HTMLElement) previousFocus.focus();
     };
