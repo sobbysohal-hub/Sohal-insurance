@@ -10,6 +10,7 @@ import { servicePages, sitePages } from "../data/pages";
 
 const currentYear = new Date().getFullYear();
 const whatsappUrl = getWhatsAppUrl("Hello Sohal Insurance, I would like to discuss an enquiry.");
+const travelWhatsappUrl = getWhatsAppUrl("Hello Sohal Insurance, I would like to know more about Travel Insurance. Please guide me regarding available plans, coverage, premium and required documents.");
 
 function SiteHeader({ activePath }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -266,17 +267,19 @@ function PageBody({ page }) {
   );
 }
 
-function ContactActions() {
+function ContactActions({ page }) {
+  const actionWhatsappUrl = page.path === "/travel-insurance" ? travelWhatsappUrl : whatsappUrl;
   return (
     <div className="content-cta-row">
       <a className="btn btn-navy" href={`tel:${siteConfig.phoneLink}`}><Phone size={17} aria-hidden="true" /> Call +91 {siteConfig.phone}</a>
-      <a className="btn btn-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden="true" /> WhatsApp</a>
+      <a className="btn btn-whatsapp" href={actionWhatsappUrl} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden="true" /> WhatsApp</a>
       <a className="btn btn-outline-dark" href={siteConfig.googleMaps.directionsUrl} target="_blank" rel="noopener noreferrer"><MapPin size={17} aria-hidden="true" /> Directions</a>
     </div>
   );
 }
 
-function SiteFooter() {
+function SiteFooter({ page }) {
+  const footerWhatsappUrl = page.path === "/travel-insurance" ? travelWhatsappUrl : whatsappUrl;
   return (
     <footer className="content-footer">
       <div className="container content-footer-grid">
@@ -290,13 +293,13 @@ function SiteFooter() {
         </div>
         <div className="reveal reveal-from-bottom">
           <h2>Insurance services</h2>
-          <a href="/car-insurance">Car Insurance</a><a href="/health-insurance">Health Insurance</a><a href="/life-insurance">Life Insurance</a><a href="/pet-insurance">Pet Insurance</a><a href="/cattle-insurance">Cattle Insurance</a>
+          <a href="/car-insurance">Car Insurance</a><a href="/health-insurance">Health Insurance</a><a href="/life-insurance">Life Insurance</a><a href="/travel-insurance">Travel Insurance</a><a href="/pet-insurance">Pet Insurance</a><a href="/cattle-insurance">Cattle Insurance</a>
         </div>
         <div className="reveal reveal-from-bottom">
           <h2>Contact</h2>
           <p>{siteConfig.address}</p>
           <a href={`tel:${siteConfig.phoneLink}`}>+91 {siteConfig.phone}</a>
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href={footerWhatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </div>
         <div className="reveal reveal-from-right">
           <h2>Policies</h2>
@@ -321,18 +324,18 @@ export default function ContentPage({ page }) {
             <p className="eyebrow navy">{page.path.startsWith("/services") || servicePages.some((service) => service.path === page.path) ? "Insurance Guidance" : siteConfig.businessName}</p>
             <h1>{page.title}</h1>
             <p className="content-intro">{page.intro}</p>
-            {page.path !== "/privacy-policy" && page.path !== "/terms-and-conditions" && page.path !== "/faq" && page.path !== "/blog" && <ContactActions />}
+            {page.path !== "/privacy-policy" && page.path !== "/terms-and-conditions" && page.path !== "/faq" && page.path !== "/blog" && <ContactActions page={page} />}
           </header>
           <div className="content-body"><PageBody page={page} /></div>
           {page.path !== "/privacy-policy" && page.path !== "/terms-and-conditions" && (
             <aside className="content-contact-panel reveal reveal-from-scale">
               <div><h2>Have a question?</h2><p>Contact Sohal Insurance to discuss your enquiry and confirm what assistance is currently available.</p></div>
-              <ContactActions />
+              <ContactActions page={page} />
             </aside>
           )}
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter page={page} />
     </div>
   );
 }

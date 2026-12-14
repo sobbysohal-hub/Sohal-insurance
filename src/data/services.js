@@ -4,6 +4,7 @@ export const services = [
   { title: "Commercial Vehicle Insurance", path: "/commercial-vehicle-insurance", icon: "truck", description: "Insurance guidance for goods vehicles, taxis, buses, and commercial fleets." },
   { title: "Health Insurance", path: "/health-insurance", icon: "heartPulse", description: "Explore health cover options for individuals and families." },
   { title: "Life Insurance", path: "/life-insurance", icon: "umbrella", description: "Understand life insurance choices for long-term family protection." },
+  { title: "Travel Insurance", path: "/travel-insurance", icon: "plane", description: "Explore travel insurance options for domestic and international trips, medical emergencies, baggage loss and travel disruptions." },
   { title: "Mutual Fund Guidance", path: "/mutual-fund-consultation", icon: "briefcase", description: "General guidance for mutual fund enquiries and understanding scheme information." },
   { title: "Personal Accident Insurance", path: "/personal-accident-insurance", icon: "shieldPlus", description: "Personal accident cover guidance for added financial protection." },
   { title: "Home Insurance", path: "/home-insurance", icon: "home", description: "Explore coverage options for the structure and belongings of your home." },

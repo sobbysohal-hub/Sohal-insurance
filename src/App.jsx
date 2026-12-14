@@ -26,12 +26,12 @@ export default function App({ initialPath } = {}) {
     <>
       <SEO page={page} />
       <ErrorBoundary>{isHome ? <Home /> : <ContentPage page={page} />}</ErrorBoundary>
-      <MobileContactBar key={currentPath} />
+      <MobileContactBar key={currentPath} currentPath={currentPath} />
     </>
   );
 }
 
-function MobileContactBar() {
+function MobileContactBar({ currentPath }) {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
@@ -53,7 +53,9 @@ function MobileContactBar() {
   return (
     <nav className={`mobile-contact-bar${hidden ? " is-hidden" : ""}`} aria-label="Contact Sohal Insurance">
       <a href={`tel:${siteConfig.phoneLink}`}>Call</a>
-      <a href={getWhatsAppUrl("Hello Sohal Insurance, I would like to discuss an enquiry.")} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a href={getWhatsAppUrl(currentPath === "/travel-insurance"
+        ? "Hello Sohal Insurance, I would like to know more about Travel Insurance. Please guide me regarding available plans, coverage, premium and required documents."
+        : "Hello Sohal Insurance, I would like to discuss an enquiry.")} target="_blank" rel="noopener noreferrer">WhatsApp</a>
     </nav>
   );
 }

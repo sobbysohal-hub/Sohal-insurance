@@ -181,10 +181,10 @@ function getStructuredData(page) {
     });
   }
 
-  if (page.path === "/faq") {
+  if (page.path === "/faq" || page.questions) {
     graph.push({
       "@type": "FAQPage",
-      mainEntity: faqs.map(({ question, answer }) => ({
+      mainEntity: (page.path === "/faq" ? faqs : page.questions).map(({ question, answer }) => ({
         "@type": "Question",
         name: question,
         acceptedAnswer: { "@type": "Answer", text: answer },

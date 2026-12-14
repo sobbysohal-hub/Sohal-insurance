@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight, Briefcase, CarFront, Check, ChevronLeft,
   ChevronRight, ExternalLink, FileCheck, HeartPulse, House, Mail, MapPin,
-  Menu, MessageCircle, Milk, Motorbike, PawPrint, Phone, ShieldCheck,
+  Menu, MessageCircle, Milk, Motorbike, PawPrint, Phone, Plane, ShieldCheck,
   ShieldPlus, Sparkles, Store, Truck, Umbrella, UserRound, Users, X
 } from "lucide-react";
 import { getWhatsAppUrl, siteConfig } from "../config/siteConfig";
@@ -272,6 +272,7 @@ const serviceIcons = {
   pawPrint: PawPrint,
   milk: Milk,
   fileCheck: FileCheck,
+  plane: Plane,
 };
 
 function ServicesSection() {
@@ -286,7 +287,9 @@ function ServicesSection() {
         <div className="services-grid">
           {services.map((service, index) => {
             const Icon = serviceIcons[service.icon];
-            const message = `Hello Sohal Insurance, I would like to know about ${service.title}.`;
+            const message = service.path === "/travel-insurance"
+              ? "Hello Sohal Insurance, I would like to know more about Travel Insurance. Please guide me regarding available plans, coverage, premium and required documents."
+              : `Hello Sohal Insurance, I would like to know about ${service.title}.`;
             return (
               <article
                 className="service-card reveal"
@@ -864,7 +867,7 @@ function Footer() {
           </div>
         </div>
         <div className="reveal reveal-from-bottom"><h3>Quick Links</h3><a href="#home">Home</a><a href="/about">About</a><a href="/services">All services</a><a href="/areas-we-serve">Areas we serve</a><a href="/pan-india-insurance-support">Pan India support</a><a href="#providers">Providers</a><a href="/faq">FAQ</a><a href="/blog">Guides</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Notice</a></div>
-        <div className="reveal reveal-from-bottom"><h3>Insurance Services</h3><a href="/car-insurance">Car Insurance</a><a href="/health-insurance">Health Insurance</a><a href="/life-insurance">Life Insurance</a><a href="/pet-insurance">Pet Insurance</a><a href="/cattle-insurance">Cattle Insurance</a><a href="/rto-consultation">RTO Consultation</a></div>
+        <div className="reveal reveal-from-bottom"><h3>Insurance Services</h3><a href="/car-insurance">Car Insurance</a><a href="/health-insurance">Health Insurance</a><a href="/life-insurance">Life Insurance</a><a href="/travel-insurance">Travel Insurance</a><a href="/pet-insurance">Pet Insurance</a><a href="/cattle-insurance">Cattle Insurance</a><a href="/rto-consultation">RTO Consultation</a></div>
         <div className="reveal reveal-from-bottom"><h3>Contact</h3><p>{siteConfig.address}</p><a href={`tel:${siteConfig.phoneLink}`}>Mobile: +91 {siteConfig.phone}</a><WhatsAppLink message="Hello Sohal Insurance, I would like insurance assistance.">WhatsApp: +91 {siteConfig.phone}</WhatsAppLink></div>
       </div>
       <div className="container footer-bottom reveal reveal-from-bottom"><span>© {currentYear} {siteConfig.businessName}. All rights reserved.</span></div>
